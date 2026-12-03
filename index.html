@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Green Pulse — Smart agriculture, IoT, drones and agri-intelligence</title>
+<meta name="description" content="Green Pulse: precision agriculture services (IoT, drones, LiDAR mapping, smart greenhouses, farm software, market intelligence) plus live farm weather, a location-based crop advisor, a world crop encyclopedia, home-farming guides and nutrition planning.">
+<meta name="theme-color" content="#0B2E22">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --forest:#0B2E22;--forest2:#11402F;--forest3:#1A5640;--leaf:#2F9E55;--leaf2:#46B86B;--lime:#A8E063;--gold:#E0A526;--sky:#2F80ED;--rain:#3A86FF;--soil:#7A5A3A;--red:#D64545;
+  --bg:#F4F7F2;--card:#fff;--ink:#0F1F17;--body:#3D4A42;--mute:#6B7A70;--line:#DCE5DA;
+  --h:'Manrope',system-ui,sans-serif;--b:'Inter',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font:400 15.5px/1.6 var(--b);color:var(--body);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:var(--leaf)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+svg,img,canvas{display:block}
+img{max-width:100%}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{width:min(1280px,100% - 40px);margin-inline:auto}
+h1,h2,h3,h4{font-family:var(--h);color:var(--ink);letter-spacing:-.01em}
+.eyebrow{font:500 12px var(--m);letter-spacing:.14em;text-transform:uppercase;color:var(--leaf)}
+.dark .eyebrow{color:var(--lime)}
+.sec{padding:96px 0;border-top:1px solid var(--line)}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:34px;flex-wrap:wrap}
+.sh h2{font-size:clamp(30px,3.6vw,46px);line-height:1.08;margin-top:10px;font-weight:800}
+.sh p{max-width:520px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 20px;border-radius:8px;font:600 14.5px var(--b);transition:.2s;border:1px solid transparent;text-decoration:none;white-space:nowrap}
+.btn.p{background:var(--leaf);color:#fff}.btn.p:hover{background:#268646}
+.btn.g{background:var(--gold);color:#2A1D00}.btn.g:hover{filter:brightness(1.06)}
+.btn.o{border-color:var(--line);color:var(--ink);background:#fff}.btn.o:hover{border-color:var(--leaf)}
+.btn.ol{border-color:#3C6A55;color:#fff}.btn.ol:hover{border-color:var(--lime)}
+.btn.sm{height:36px;padding:0 14px;font-size:13.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px;border-radius:17px;border:1px solid var(--line);background:#fff;font-size:13px;color:var(--ink);transition:.15s;white-space:nowrap}
+.chip:hover{border-color:var(--leaf)}
+.chip[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.tag{display:inline-block;font:500 11px var(--m);padding:3px 8px;border-radius:5px;background:#EAF3E7;color:var(--forest3)}
+.input,select.input{height:44px;border:1px solid var(--line);border-radius:8px;padding:0 13px;background:#fff;width:100%;outline:none}
+.input:focus{border-color:var(--leaf)}
+label.f{display:grid;gap:6px;font-size:13px;font-weight:500;color:var(--ink)}
+.muted{color:var(--mute)}
+.mono{font-family:var(--m)}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(11,46,34,.97);backdrop-filter:blur(8px);border-bottom:1px solid #1E5440}
+.nav{display:flex;align-items:center;gap:18px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;flex:0 0 auto}
+.logo b{font:800 18px var(--h);letter-spacing:.02em}
+.logo small{display:block;font:500 10px var(--m);color:var(--lime);letter-spacing:.12em}
+.menu{display:flex;gap:2px;margin-left:auto}
+.menu a{color:#CFE3D6;text-decoration:none;font-size:13.5px;padding:8px 10px;border-radius:6px}
+.menu a:hover{background:#174A37;color:#fff}
+.sbtn{display:flex;align-items:center;gap:8px;height:38px;padding:0 12px;border:1px solid #2C5E49;border-radius:8px;color:#CFE3D6;font-size:13px}
+.sbtn kbd{font:500 11px var(--m);border:1px solid #3C6A55;border-radius:4px;padding:1px 5px}
+.burger{display:none;color:#fff;font-size:22px;width:40px;height:40px}
+
+/* hero */
+.hero{background:radial-gradient(900px 600px at 75% 40%,#174E39,transparent 70%),var(--forest);color:#C5DACC;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:30px;align-items:center;min-height:calc(100vh - 68px);padding:60px 0}
+.hero h1{color:#fff;font-size:clamp(38px,5vw,66px);line-height:1.04;font-weight:800;margin:18px 0 18px}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero p.l{font-size:18px;max-width:560px}
+.hero .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px;max-width:600px}
+.stats div{border-left:2px solid var(--leaf);padding-left:12px}
+.stats b{display:block;font:700 26px var(--h);color:#fff}
+.stats span{font-size:12.5px}
+.viz{position:relative;aspect-ratio:1.15/1;width:100%}
+.viz canvas{width:100%;height:100%}
+.vizl{position:absolute;left:0;right:0;bottom:6px;display:flex;justify-content:space-between;font:500 11px var(--m);color:#8FB59E;flex-wrap:wrap;gap:8px}
+.ndvi{display:flex;align-items:center;gap:8px}
+.ndvi i{width:120px;height:8px;border-radius:4px;background:linear-gradient(90deg,#C0392B,#E9C46A,#7BC96F,#1E7B3A)}
+.badge-live{position:absolute;top:6px;left:0;font:500 11px var(--m);color:var(--lime);display:flex;align-items:center;gap:7px}
+.badge-live i{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px #A8E06333;animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px #A8E06300}}
+.strip{background:var(--forest2);border-top:1px solid #1E5440;color:#A9C8B5}
+.strip .wrap{display:flex;gap:28px;overflow-x:auto;padding:16px 0;scrollbar-width:none;font:500 12.5px var(--m);letter-spacing:.06em;white-space:nowrap}
+.strip span::before{content:"◆";color:var(--leaf2);margin-right:10px;font-size:9px}
+
+/* services */
+.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.svc{padding:22px;display:flex;flex-direction:column;gap:10px;transition:.2s}
+.svc:hover{border-color:#9BCBA8;box-shadow:0 14px 30px -20px rgba(11,46,34,.45)}
+.svc h3{font-size:17px;line-height:1.3}
+.svc .grp{font:500 11px var(--m);color:var(--leaf);letter-spacing:.06em;text-transform:uppercase}
+.svc ul{list-style:none;font-size:13.5px;display:grid;gap:4px}
+.svc li::before{content:"✓";color:var(--leaf);margin-right:8px;font-weight:700}
+.svc .tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.svc .btn{align-self:flex-start;margin-top:4px}
+.gintro{margin:-14px 0 22px;font-size:15px}
+
+/* weather */
+.loc{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.loc .sw{position:relative;flex:1 1 280px;max-width:420px}
+.results{position:absolute;top:48px;left:0;right:0;z-index:5;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 16px 30px -12px rgba(0,0,0,.25);overflow:hidden}
+.results button{display:block;width:100%;text-align:left;padding:10px 14px;font-size:14px;border-bottom:1px solid var(--line)}
+.results button:hover{background:#F1F7EF}
+.place{font:700 20px var(--h);color:var(--ink)}
+.wgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.wc{padding:20px}
+.wc h4{font-size:13px;font:500 12px var(--m);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:12px}
+.now{grid-column:span 4;background:linear-gradient(160deg,#0F4A35,#0B2E22);color:#CFE3D6;border:0}
+.now h4{color:var(--lime)}
+.now .t{font:800 64px/1 var(--h);color:#fff}
+.now .ic{font-size:44px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px;font-size:13.5px}
+.kv b{display:block;font:600 17px var(--h);color:#fff}
+.fc{grid-column:span 8}
+.days{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(76px,1fr);gap:6px;overflow-x:auto;padding-bottom:6px}
+.day{border:1px solid var(--line);border-radius:10px;padding:10px 6px;text-align:center;font-size:12.5px}
+.day b{display:block;font:600 13px var(--h);color:var(--ink)}
+.day .e{font-size:24px;margin:4px 0}
+.day .hi{font-weight:600;color:var(--ink)}
+.day .rn{color:var(--rain);font:500 11.5px var(--m)}
+.w4{grid-column:span 4}.w6{grid-column:span 6}.w12{grid-column:span 12}
+.chart svg{width:100%;height:auto}
+.meter{height:10px;border-radius:5px;background:#EDF2EC;overflow:hidden;margin:10px 0 6px}
+.meter i{display:block;height:100%;border-radius:5px}
+.big{font:800 34px/1.1 var(--h);color:var(--ink)}
+.adv{display:grid;gap:10px}
+.adv div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:12px 14px;border-radius:10px;background:#F4F8F2;font-size:14px}
+.adv div.w{background:#FFF6E3}.adv div.d{background:#FDECEC}
+.adv b{color:var(--ink)}
+.wempty{padding:40px;text-align:center}
+.attr{font-size:12px;color:var(--mute);margin-top:12px}
+
+/* advisor */
+.climate{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.climate div{padding:16px}
+.climate b{display:block;font:700 22px var(--h);color:var(--ink)}
+.climate span{font-size:12.5px;color:var(--mute)}
+.agrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ac{padding:14px 16px;text-align:left;display:grid;gap:6px;transition:.15s}
+.ac:hover{border-color:var(--leaf)}
+.ac b{font:700 15.5px var(--h);color:var(--ink)}
+.ac .s{height:6px;border-radius:3px;background:#EDF2EC;overflow:hidden}
+.ac .s i{display:block;height:100%;background:var(--leaf)}
+.ac small{font-size:12px;color:var(--mute)}
+.ahead{display:flex;justify-content:space-between;align-items:center;margin:26px 0 12px;flex-wrap:wrap;gap:10px}
+.ahead h3{font-size:19px}
+
+/* encyclopedia */
+.etools{display:grid;gap:12px;margin-bottom:22px}
+.erow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.erow .lbl{font:500 11.5px var(--m);color:var(--mute);letter-spacing:.08em;text-transform:uppercase;min-width:70px}
+.cgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.crop{padding:14px;text-align:left;display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden;transition:.15s;min-height:132px}
+.crop:hover{border-color:var(--leaf);transform:translateY(-2px)}
+.crop .cat{font:500 10.5px var(--m);letter-spacing:.08em;text-transform:uppercase}
+.crop b{font:700 15.5px/1.25 var(--h);color:var(--ink)}
+.crop i{font-size:12.5px;color:var(--mute)}
+.crop .z{display:flex;gap:4px;flex-wrap:wrap;margin-top:auto}
+.crop .z span{font:500 10px var(--m);padding:2px 6px;border-radius:4px;background:#EEF4EC;color:var(--forest3)}
+.crop .dot{position:absolute;top:0;left:0;right:0;height:4px}
+.more{display:flex;justify-content:center;margin-top:20px}
+
+/* learn */
+.ltabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.lgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
+.lesson{border-bottom:1px solid var(--line)}
+.lesson summary{list-style:none;cursor:pointer;padding:16px 4px;display:flex;justify-content:space-between;gap:12px;font:700 16.5px var(--h);color:var(--ink)}
+.lesson summary::after{content:"+";color:var(--leaf);font-weight:800}
+.lesson[open] summary::after{content:"−"}
+.lesson .lb{padding:0 4px 18px}
+.lesson ul{margin:10px 0 0 18px;display:grid;gap:5px}
+.gloss{padding:20px;position:sticky;top:90px}
+.gloss .list{max-height:520px;overflow:auto;margin-top:12px;display:grid;gap:10px}
+.gloss .list div{font-size:14px;border-bottom:1px solid var(--line);padding-bottom:9px}
+.gloss .list b{color:var(--ink)}
+
+/* guides */
+.ggrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.guide{padding:20px;text-align:left;display:flex;flex-direction:column;gap:8px;transition:.15s}
+.guide:hover{border-color:var(--leaf)}
+.guide h3{font-size:16.5px}
+.guide .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.diff{letter-spacing:2px;color:var(--gold)}
+
+/* nutrition */
+.ngrid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:22px;align-items:start}
+.nform{padding:22px;display:grid;gap:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.seg button{flex:1;height:38px;font-size:13px}
+.seg button[aria-pressed=true]{background:var(--forest);color:#fff}
+.nres{display:grid;gap:14px}
+.bmi{padding:22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
+.gauge{width:170px}
+.mrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.mrow div{padding:14px}
+.mrow b{display:block;font:800 22px var(--h);color:var(--ink)}
+.mrow span{font-size:12.5px;color:var(--mute)}
+.meal{padding:18px 20px}
+.meal h4{display:flex;justify-content:space-between;font-size:15px;margin-bottom:8px}
+.meal li{list-style:none;display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.meal li button{color:var(--leaf);text-decoration:underline;text-underline-offset:2px;text-align:left}
+.mealgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ptable{width:100%;border-collapse:collapse;font-size:14px}
+.ptable th,.ptable td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+.ptable th{font:500 11px var(--m);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.ptable button{color:var(--leaf);font-weight:500}
+.note{font-size:12.5px;color:var(--mute)}
+
+/* tools */
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tool{padding:22px;display:grid;gap:12px;align-content:start}
+.tool h3{font-size:17px}
+.out{background:#F1F7EF;border-radius:10px;padding:14px;font-size:14px}
+.out b{font:800 22px var(--h);color:var(--forest)}
+
+/* careers */
+.rgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.rcol h3{font:500 12px var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--leaf);margin-bottom:10px}
+.role{padding:16px;margin-bottom:10px}
+.role b{display:block;font:700 15px var(--h);color:var(--ink);margin-bottom:4px}
+.role p{font-size:13.5px}
+
+/* contact */
+.contact{background:var(--forest);color:#C5DACC}
+.contact h2{color:#fff}
+.cgrid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.cform{padding:24px;display:grid;gap:12px;background:#fff;color:var(--body)}
+.notice{margin-top:20px;padding:14px 16px;border:1px solid #2C5E49;border-radius:10px;font-size:13.5px}
+
+footer{background:#071F17;color:#8FB59E;padding:40px 0;font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:var(--lime)}
+
+/* modal */
+dialog{border:0;padding:0;margin:auto;max-width:none;max-height:none;background:transparent}
+dialog::backdrop{background:rgba(5,25,18,.6);backdrop-filter:blur(3px)}
+.md{background:#fff;border-radius:16px;width:min(980px,calc(100vw - 32px));max-height:calc(100vh - 40px);overflow:auto;position:relative}
+.mx{position:absolute;top:12px;right:12px;z-index:3;width:40px;height:40px;border-radius:50%;background:#fff;border:1px solid var(--line);font-size:20px}
+.cm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.photo{background:#EEF4EC;min-height:340px;position:relative;display:grid;place-items:center;border-radius:16px 0 0 16px;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.photo .cap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff;font-size:11.5px;padding:24px 12px 8px}
+.photo .cap a{color:#fff}
+.cinfo{padding:28px 28px 26px}
+.cinfo h3{font-size:28px;line-height:1.1;margin:6px 0 2px}
+.cinfo .sci{font-style:italic;color:var(--mute)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0}
+.facts div{background:#F4F8F2;border-radius:8px;padding:9px 11px;font-size:13px}
+.facts b{display:block;font:600 14px var(--h);color:var(--ink)}
+.nut{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+.nut td{padding:6px 0;border-bottom:1px solid var(--line)}
+.nut td:last-child{text-align:right;font-family:var(--m)}
+.bar{height:6px;background:#EDF2EC;border-radius:3px;overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%}
+.fun{margin-top:14px;padding:12px 14px;border-left:3px solid var(--gold);background:#FFF8E8;font-size:14px}
+.wiki{font-size:14px;margin-top:12px}
+.gm{padding:30px}
+.gm ol{margin:14px 0 0 20px;display:grid;gap:8px}
+.gm ul{margin:8px 0 0 18px;display:grid;gap:4px}
+
+/* command palette */
+#pal .md{width:min(680px,calc(100vw - 24px));margin-top:8vh}
+.pin{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.pin input{flex:1;border:0;outline:none;font-size:17px}
+.pres{max-height:60vh;overflow:auto;padding:8px}
+.pres button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;padding:10px 12px;border-radius:8px;font-size:14.5px}
+.pres button:hover,.pres button.on{background:#EEF6EC}
+.pres small{font:500 11px var(--m);color:var(--mute);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--forest);color:#fff;padding:12px 18px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:90}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid #CFE3D6;border-top-color:var(--leaf);border-radius:50%;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+@media (max-width:1180px){
+  .menu{display:none;position:absolute;top:68px;left:0;right:0;background:var(--forest);flex-direction:column;padding:10px 20px 18px;border-bottom:1px solid #1E5440}
+  .menu.open{display:flex}
+  .burger{display:block}
+  .sbtn{margin-left:auto}
+  .cgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .agrid,.ggrid,.rgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:980px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr);min-height:auto}
+  .viz{max-width:560px;margin:0 auto}
+  .sgrid,.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .now,.fc,.w4,.w6{grid-column:span 12}
+  .climate{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .lgrid,.ngrid,.cgrid2,.cm{grid-template-columns:minmax(0,1fr)}
+  .photo{border-radius:16px 16px 0 0;min-height:260px}
+  .gloss{position:static}
+  .cgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .agrid,.ggrid,.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .wrap{width:min(1280px,100% - 28px)}
+  .sec{padding:70px 0}
+  .sbtn kbd,.sbtn span{display:none}
+  .logo small{display:none}
+  .nav>.btn.g{display:none}
+  .nav{gap:10px}
+  .logo b{font-size:16px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sgrid,.tgrid,.mealgrid{grid-template-columns:minmax(0,1fr)}
+  .cgrid,.agrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ggrid,.rgrid{grid-template-columns:minmax(0,1fr)}
+  .climate{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mrow{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bmi{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+  .cinfo{padding:22px 18px}
+  .facts{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap nav">
+  <a class="logo" href="#top"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M2 21h7l2.5-5 3.5 10 3-14 2.5 9H32" fill="none" stroke="#A8E063" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><span><b id="brandName">GREEN PULSE</b><small>PRECISION AGRICULTURE</small></span></a>
+  <nav class="menu" id="menu">
+    <a href="#services">Services</a><a href="#weather">Weather</a><a href="#advisor">Crop advisor</a><a href="#crops">Crops</a><a href="#learn">Learn</a><a href="#home">Home farming</a><a href="#nutrition">Nutrition</a><a href="#tools">Tools</a><a href="#careers">Careers</a>
+  </nav>
+  <button class="sbtn" id="openPal" aria-label="Search everything"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search</span><kbd>/</kbd></button>
+  <a class="btn g sm" href="#contact">Consultation</a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+</div></header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Agritech · IoT · Drones · LiDAR · AI</span>
+      <h1>Grow more with <em>less</em>, powered by data.</h1>
+      <p class="l">Green Pulse brings precision agriculture to every farm: field sensors, spraying and mapping drones, LiDAR terrain models, smart greenhouses, farm software and market intelligence. Plus free tools, live weather and knowledge for every grower.</p>
+      <div class="cta"><a class="btn g" href="#services">Explore services</a><a class="btn ol" href="#weather" id="heroLoc">Check my farm weather</a><a class="btn ol" href="#crops">Crop encyclopedia</a></div>
+      <div class="stats" id="stats"></div>
+    </div>
+    <div class="viz"><span class="badge-live"><i></i>SIMULATED LIDAR + NDVI SCAN</span><canvas id="scan" aria-label="Animated illustration of a drone scanning a field, building a 3D LiDAR terrain map coloured by crop health"></canvas>
+      <div class="vizl"><span class="ndvi">NDVI <i></i> 0 → 1</span><span>Drone pass · RTK · 3D point cloud</span></div></div>
+  </div>
+</section>
+<div class="strip"><div class="wrap" id="strip"></div></div>
+
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sh"><div><span class="eyebrow">Services</span><h2>Every agricultural IT service, under one roof</h2></div><p>From a single soil sensor to a fully automated estate, we design, install, fly, map, analyse and support.</p></div>
+    <div class="chips" id="sTabs" style="margin-bottom:22px"></div>
+    <p class="gintro muted" id="sIntro"></p>
+    <div class="sgrid" id="sGrid"></div>
+  </div>
+</section>
+
+<section class="sec" id="weather">
+  <div class="wrap">
+    <div class="sh"><div><span class="eyebrow">Live farm weather</span><h2>Rain, drought, wind and the 14-day outlook</h2></div><p>Live forecasts for your exact location, translated into farm decisions: when to irrigate, when it is safe to spray, and how dry your land is getting.</p></div>
+    <div class="loc">
+      <button class="btn p" id="geo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Use my location</button>
+      <div class="sw"><input class="input" id="city" placeholder="Search a town, or type coordinates…" autocomplete="off" aria-label="Search for a place"><div class="results" id="cityRes" hidden></div></div>
+      <span class="place" id="placeName"></span>
+    </div>
+    <div id="wBody"><div class="card wempty"><b style="font:700 18px var(--h);color:var(--ink)">Choose a location to load live weather</b><p class="muted" style="margin-top:6px">Your location is used only in your browser to request the forecast. Nothing is sent to us.</p></div></div>
+  </div>
+</section>
+
+<section class="sec" id="advisor">
+  <div class="wrap">
+    <div class="sh"><div><span class="eyebrow">Crop advisor</span><h2>What should you grow here?</h2></div><p>We read the last 12 months of real climate data for your location (temperature, rainfall, altitude) and match it against the needs of every crop in our encyclopedia.</p></div>
+    <div id="aBody"><div class="card wempty"><b style="font:700 18px var(--h);color:var(--ink)">Set your location above to get crop recommendations</b><p class="muted" style="margin-top:6px">Use "Use my location" or search a town in the weather section.</p><button class="btn p" style="margin-top:14px" id="geo2">Use my location</button></div></div>
+  </div>
+</section>
+
+<section class="sec" id="crops">
+  <div class="wrap">
+    <div class="sh"><div><span class="eyebrow">World crop encyclopedia</span><h2>Vegetables, fruits and crops of the world</h2></div><p id="cIntro"></p></div>
+    <div class="etools">
+      <input class="input" id="cq" placeholder="Search crops: mango, rice, cinnamon, Solanum…" aria-label="Search crops" style="max-width:520px">
+      <div class="erow"><span class="lbl">Type</span><div class="chips" id="cCats"></div></div>
+      <div class="erow"><span class="lbl">Climate</span><div class="chips" id="cZones"></div></div>
+      <div class="erow"><span class="lbl">Grow in</span><div class="chips" id="cHome"></div></div>
+    </div>
+    <p class="muted" id="cCount" style="margin-bottom:12px;font-size:13.5px"></p>
+    <div class="cgrid" id="cGrid"></div>
+    <div class="more"><button class="btn o" id="cMore">Show more</button></div>
+  </div>
+</section>
+
+<section class="sec" id="learn">
+  <div class="wrap">
+    <div class="sh"><div><span class="eyebrow">Learning hub</span><h2>Learn agriculture, from soil to satellites</h2></div><p>Clear lessons from the foundations of plant growth to precision agriculture, remote sensing and AI.</p></div>
+    <div class="ltabs" id="lTabs"></div>
+    <div class="lgrid"><div id="lList"></div>
+      <aside class="card gloss"><h3 style="font-size:17px">Glossary</h3><input class="input" id="gq" placeholder="Search terms…" style="margin-top:10px" aria-label="Search glossary"><div class="list" id="gList"></div></aside></div>
+  </div>
+</section>
+
+<section class="sec" id="home">
+  <div class="wrap">
+    <div class="sh"><div><span class="eyebrow">Home farming</span><h2>Grow your own food at home</h2></div><p>Step-by-step guides for balconies, windowsills, rooftops and backyards, from your first herb pot to a DIY smart irrigation system.</p></div>
+    <div class="ggrid" id="gGrid"></div>
+  </div>
+</section>
+
+<section class="sec" id="nutrition">
+  <div class="wrap">
+    <div class="sh"><div><span class="eyebrow">Nutrition × garden</span><h2>Your BMI, your meals, your garden</h2></div><p>Calculate your BMI and daily energy needs, get a balanced day of meals, then see which plants to grow to feed yourself and your family.</p></div>
+    <div class="ngrid">
+      <form class="card nform" id="nForm" onsubmit="return false">
+        <div><span class="note">Weight</span><div class="two" style="margin-top:6px"><input class="input" id="wt" type="number" min="20" max="400" step="0.1" placeholder="Weight" aria-label="Weight"><div class="seg" id="wu"><button type="button" data-u="kg" aria-pressed="true">kg</button><button type="button" data-u="lb" aria-pressed="false">lb</button></div></div></div>
+        <div><span class="note">Height</span><div class="seg" id="hu" style="margin:6px 0"><button type="button" data-u="cm" aria-pressed="true">cm</button><button type="button" data-u="ft" aria-pressed="false">ft + in</button></div>
+          <div id="hcm"><input class="input" id="hc" type="number" min="80" max="250" step="0.1" placeholder="Height in cm" aria-label="Height in centimetres"></div>
+          <div id="hft" class="two" hidden><input class="input" id="hf" type="number" min="2" max="8" placeholder="Feet" aria-label="Feet"><input class="input" id="hi" type="number" min="0" max="11.9" step="0.1" placeholder="Inches" aria-label="Inches"></div></div>
+        <div class="two"><label class="f">Age<input class="input" id="age" type="number" min="18" max="100" placeholder="Years"></label><label class="f">Sex<select class="input" id="sex"><option value="f">Female</option><option value="m">Male</option></select></label></div>
+        <label class="f">Activity level<select class="input" id="act"><option value="1.2">Mostly sitting</option><option value="1.375" selected>Lightly active (1–3 days of exercise)</option><option value="1.55">Moderately active (3–5 days)</option><option value="1.725">Very active (6–7 days)</option><option value="1.9">Physical job + training</option></select></label>
+        <label class="f">Goal<select class="input" id="goal"><option value="0">Maintain weight</option><option value="-1">Lose weight gradually</option><option value="1">Gain weight gradually</option></select></label>
+        <div class="two"><label class="f">Meal style<select class="input" id="style"><option value="lk">Sri Lankan</option><option value="intl">International</option></select></label><label class="f">Household size<input class="input" id="hh" type="number" min="1" max="20" value="1"></label></div>
+        <button class="btn p" id="calc" type="button">Calculate my plan</button>
+        <p class="note">For adults 18+. This is general guidance, not medical advice. If you are pregnant, have a health condition or need to change weight significantly, talk to a doctor or dietitian.</p>
+      </form>
+      <div class="nres" id="nRes"><div class="card wempty"><b style="font:700 18px var(--h);color:var(--ink)">Enter your details to see your plan</b><p class="muted" style="margin-top:6px">Your data stays in your browser.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="tools">
+  <div class="wrap">
+    <div class="sh"><div><span class="eyebrow">Farm calculators</span><h2>Free tools for everyday farm maths</h2></div><p>Land units, plant counts, water needs, rainwater harvesting, profitability and drone spray planning.</p></div>
+    <div class="tgrid" id="tGrid"></div>
+  </div>
+</section>
+
+<section class="sec" id="careers">
+  <div class="wrap">
+    <div class="sh"><div><span class="eyebrow">Careers in agritech</span><h2>From the field to the boardroom</h2></div><p>The roles that power modern agriculture, from entry level to leadership, and the skills each one needs.</p></div>
+    <div class="rgrid" id="rGrid"></div>
+  </div>
+</section>
+
+<section class="sec contact" id="contact">
+  <div class="wrap cgrid2">
+    <div>
+      <span class="eyebrow">Work with us</span>
+      <h2 style="font-size:clamp(30px,3.6vw,46px);line-height:1.08;margin:10px 0 16px">Request a consultation</h2>
+      <p>Tell us about your farm, estate, greenhouse or agribusiness. An agritech specialist will get back to you with next steps.</p>
+      <div class="notice">Drone spraying and aerial survey work is carried out by trained pilots in line with civil aviation rules and the crop-protection product's label. Some operations need prior approval, which we arrange with you.</div>
+      <p style="margin-top:22px;font-size:14px">Email: <a id="mailTxt" style="color:var(--lime)"></a><br>Phone / WhatsApp: <span id="phoneTxt"></span><br>Address: Ragama, Sri Lanka</p>
+    </div>
+    <form class="card cform" id="cForm" onsubmit="return false">
+      <label class="f">Your name<input class="input" id="fName" required></label>
+      <div class="two"><label class="f">Organisation / farm<input class="input" id="fOrg"></label><label class="f">Location<input class="input" id="fLoc"></label></div>
+      <label class="f">Service of interest<select class="input" id="fSvc"></select></label>
+      <div class="two"><label class="f">Farm size<input class="input" id="fSize" placeholder="e.g. 5 acres"></label><label class="f">Main crops<input class="input" id="fCrops"></label></div>
+      <label class="f">Message<textarea class="input" id="fMsg" style="height:100px;padding:10px 13px"></textarea></label>
+      <div class="two"><button class="btn p" id="sendWa" type="button">Send on WhatsApp</button><button class="btn o" id="sendMail" type="button">Send by email</button></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <span>© <span id="yr"></span> <span id="brandFoot">Green Pulse</span>. Weather &amp; climate data: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (CC BY 4.0). Crop photos &amp; summaries: <a href="https://www.wikipedia.org/" target="_blank" rel="noopener">Wikipedia</a> / Wikimedia Commons.</span>
+  <span>A <a href="https://webbinaryresources.github.io/website/" target="_blank" rel="noopener">Web Binary</a> company</span>
+</div></footer>
+
+<dialog id="dlg"><div class="md"><button class="mx" data-x aria-label="Close">×</button><div id="dBody"></div></div></dialog>
+<dialog id="pal" aria-label="Search"><div class="md"><div class="pin"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B7A70" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="pq" placeholder="Search crops, services, lessons, guides, terms…" aria-label="Search everything"><kbd class="mono muted" style="font-size:11px">ESC</kbd></div><div class="pres" id="pRes"></div></div></dialog>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================= CROP ENCYCLOPEDIA =================
+ [name, scientific name, category, climate zones, origin, optimal min °C, optimal max °C, water need, time to harvest,
+  where it grows, nutrition per 100 g raw [kcal, protein g, carbs g, fat g, fibre g] or null, key nutrients, fact, Wikipedia title (optional)]
+ Categories: V vegetables · L leafy greens · R roots & tubers · F fruits · G cereals & grains · P legumes & pulses
+             H herbs & spices · N nuts & oilseeds · B beverage crops · I fibre & industrial
+ Zones: T tropical · S subtropical & Mediterranean · C temperate · A arid & semi-arid · H highland & cool
+ Water: L low · M moderate · H high      Home: P container/pot · B garden bed · T tree/large perennial · F field scale
+ Nutrition values are approximate, per 100 g of the raw edible part (dry seed for grains, pulses and spices),
+ based on USDA FoodData Central and national food composition tables.                                          */
+const CROPS=[
+// ---------- Vegetables ----------
+['Tomato','Solanum lycopersicum','V','TSC','Western South America (Andes)',18,29,'M','60–85 days','P',[18,0.9,3.9,0.2,1.2],'Vitamin C, potassium, lycopene','Botanically a fruit. In 1893 the US Supreme Court ruled it a vegetable for tax purposes.'],
+['Eggplant (Brinjal)','Solanum melongena','V','TS','South & Southeast Asia',22,30,'M','70–90 days','P',[25,1,5.9,0.2,3],'Fibre, manganese, antioxidants','Sri Lanka and India grow hundreds of local varieties, from long purple to small round white.','Eggplant'],
+['Bell pepper (Capsicum)','Capsicum annuum','V','TSC','Central & South America',20,28,'M','60–90 days','P',[31,1,6,0.3,2.1],'Very high vitamin C (red), vitamin A','Green, yellow and red peppers can come from the same plant at different stages of ripeness.','Bell pepper'],
+['Chilli pepper','Capsicum annuum / frutescens','V','TS','Central & South America',20,30,'M','60–90 days','P',[40,1.9,8.8,0.4,1.5],'Vitamin C, capsaicin','Birds cannot feel capsaicin\'s heat, so they spread chilli seeds while mammals avoid them.','Chili pepper'],
+['Cucumber','Cucumis sativus','V','TSC','South Asia (Himalayan foothills)',18,30,'H','50–70 days','P',[15,0.7,3.6,0.1,0.5],'About 95% water, vitamin K','Cucumbers were first domesticated in India about 3,000 years ago.'],
+['Zucchini (Courgette)','Cucurbita pepo','V','SC','Americas',18,27,'M','45–60 days','B',[17,1.2,3.1,0.3,1],'Vitamin C, potassium','One healthy plant can produce several kilograms of fruit in a season.','Zucchini'],
+['Pumpkin','Cucurbita maxima / moschata','V','TSC','Americas',18,30,'M','90–120 days','B',[26,1,6.5,0.1,0.5],'Beta-carotene (vitamin A)','Squash was among the first plants domesticated in the Americas, about 10,000 years ago.'],
+['Okra (Ladies\' fingers)','Abelmoschus esculentus','V','TS','West Africa / Ethiopia',24,32,'M','50–65 days','P',[33,1.9,7.5,0.2,3.2],'Fibre, vitamin K, folate','Its natural mucilage thickens soups such as gumbo.','Okra'],
+['Bitter gourd','Momordica charantia','V','T','South & Southeast Asia',24,32,'M','55–70 days','B',[17,1,3.7,0.2,2.8],'Vitamin C, folate','One of the most bitter vegetables eaten anywhere in the world.','Momordica charantia'],
+['Snake gourd','Trichosanthes cucumerina','V','T','South & Southeast Asia',25,32,'M','60–70 days','B',null,'Water, fibre','Gardeners sometimes tie a small stone to the tip so the fruit grows straight.','Trichosanthes cucumerina'],
+['Bottle gourd','Lagenaria siceraria','V','TS','Africa',25,35,'M','60–80 days','B',[14,0.6,3.4,0,0.5],'Mostly water, very low calorie','Dried bottle gourds have been used as containers for over 10,000 years.','Calabash'],
+['Ridge gourd','Luffa acutangula','V','T','South Asia',25,32,'M','60–70 days','B',null,'Fibre, vitamin C','When fully mature and dried, its relative becomes the "loofah" bath sponge.','Luffa acutangula'],
+['Ash gourd (Winter melon)','Benincasa hispida','V','TS','Southeast Asia',23,32,'M','90–120 days','B',[13,0.4,3,0.2,2.9],'Water, vitamin C','Its waxy coating lets whole fruits store for months.','Benincasa hispida'],
+['Chayote','Sechium edule','V','TSH','Mexico / Central America',18,26,'M','120–150 days','B',[19,0.8,4.5,0.1,1.7],'Vitamin C, folate','The whole plant is edible: fruit, young shoots and the tuberous root.'],
+['Broccoli','Brassica oleracea var. italica','V','CSH','Mediterranean',15,22,'M','60–90 days','B',[34,2.8,6.6,0.4,2.6],'Vitamin C, vitamin K, folate','Broccoli, cabbage, kale, cauliflower and Brussels sprouts are all one species.'],
+['Cauliflower','Brassica oleracea var. botrytis','V','CSH','Mediterranean',15,22,'M','70–100 days','B',[25,1.9,5,0.3,2],'Vitamin C, folate','The white head is called the "curd"; leaves are tied over it to keep it pale.'],
+['Cabbage','Brassica oleracea var. capitata','V','CSH','Europe',15,20,'M','70–120 days','B',[25,1.3,5.8,0.1,2.5],'Vitamin C, vitamin K','Sailors carried sauerkraut (fermented cabbage) on long voyages to prevent scurvy.'],
+['Brussels sprouts','Brassica oleracea var. gemmifera','V','C','Belgium (Northern Europe)',7,24,'M','90–110 days','B',[43,3.4,9,0.3,3.8],'Vitamin C, vitamin K','The sprouts grow as tiny cabbages along a tall stalk.'],
+['Kohlrabi','Brassica oleracea var. gongylodes','V','CH','Northern Europe',10,24,'M','45–60 days','P',[27,1.7,6.2,0.1,3.6],'Vitamin C','The edible bulb is a swollen stem, not a root.'],
+['Onion','Allium cepa','V','SCAH','Central Asia',13,24,'M','90–120 days','B',[40,1.1,9.3,0.1,1.7],'Quercetin, vitamin C','Cutting onions releases a sulphur compound that irritates the eyes and causes tears.'],
+['Spring onion (Scallion)','Allium fistulosum','V','TSCH','China',13,25,'M','60–70 days','P',[32,1.8,7.3,0.2,2.6],'Vitamin K, vitamin C','Replant the white roots in water or soil and it regrows.','Scallion'],
+['Garlic','Allium sativum','V','SCH','Central Asia',12,24,'L','6–8 months','P',[149,6.4,33,0.5,2.1],'Allicin, manganese, vitamin B6','Grown from individual cloves rather than seeds.'],
+['Leek','Allium ampeloprasum','V','CH','Eastern Mediterranean',13,24,'M','100–120 days','B',[61,1.5,14,0.3,1.8],'Vitamin K, folate','The leek is a national emblem of Wales.'],
+['Asparagus','Asparagus officinalis','V','CS','Eastern Mediterranean',15,25,'M','2–3 years, then yearly','B',[20,2.2,3.9,0.1,2.1],'Folate, vitamin K','A well-kept bed can produce for 15 to 20 years.'],
+['Artichoke','Cynara cardunculus var. scolymus','V','S','Mediterranean',13,24,'M','150–180 days','B',[47,3.3,10.5,0.2,5.4],'Fibre, antioxidants','The part we eat is a large, unopened flower bud.'],
+['Celery','Apium graveolens','V','CH','Mediterranean',15,21,'H','85–120 days','B',[16,0.7,3,0.2,1.6],'Vitamin K, potassium','"Negative calorie" is a myth, but celery is extremely low in energy.'],
+['Sweet corn','Zea mays convar. saccharata','V','TSC','Mexico',18,30,'M','70–100 days','B',[86,3.3,19,1.4,2],'Fibre, B vitamins','Sweet corn\'s sugars turn to starch within hours of picking, so fresh is sweetest.'],
+['Oyster mushroom','Pleurotus ostreatus','V','TSCH','Worldwide (forests)',15,25,'H','3–5 weeks after spawning','P',[33,3.3,6.1,0.4,2.3],'B vitamins, protein, vitamin D (sun-exposed)','A fungus, not a plant: grown indoors on straw, sawdust or used coffee grounds.','Pleurotus ostreatus'],
+['Plantain (Ash plantain)','Musa × paradisiaca','V','T','Southeast Asia',26,30,'H','9–12 months','T',[122,1.3,31.9,0.4,2.3],'Potassium, vitamin A, energy','A starchy cooking banana; in Sri Lanka "alu kesel" is used in curries.','Cooking banana'],
+['Breadfruit','Artocarpus altilis','V','T','New Guinea / Pacific Islands',21,32,'H','3–5 years to bear','T',[103,1.1,27,0.2,4.9],'Fibre, potassium, energy','Its cooked flesh tastes like fresh bread, hence the name.'],
+// ---------- Leafy greens ----------
+['Spinach','Spinacia oleracea','L','CSH','Persia (Iran)',10,21,'M','40–50 days','P',[23,2.9,3.6,0.4,2.2],'Iron, folate, vitamin K','Its iron is poorly absorbed alone; vitamin C from lemon or tomato helps.'],
+['Lettuce','Lactuca sativa','L','CSH','Mediterranean / Egypt',10,21,'M','30–60 days','P',[15,1.4,2.9,0.2,1.3],'Vitamin K, vitamin A','Ancient Egyptians grew lettuce more than 4,000 years ago.'],
+['Kale','Brassica oleracea var. sabellica','L','CH','Eastern Mediterranean',10,24,'M','55–75 days','P',[35,2.9,4.4,1.5,4.1],'Vitamin K, C, A, calcium','A light frost makes kale sweeter by turning starch into sugar.'],
+['Moringa (Drumstick tree)','Moringa oleifera','L','TSA','India (Himalayan foothills)',25,35,'L','Leaves in 2–3 months','T',[64,9.4,8.3,1.4,2],'Protein, vitamins A and C, calcium, iron','Leaves, pods ("murunga") and flowers are all eaten; it tolerates drought well.','Moringa oleifera'],
+['Gotu kola','Centella asiatica','L','T','South & Southeast Asia',20,30,'H','60–90 days','P',null,'Antioxidants, vitamin C','The star of Sri Lankan "gotu kola sambol" and herbal porridge (kola kenda).','Centella asiatica'],
+['Water spinach (Kangkung)','Ipomoea aquatica','L','T','South & Southeast Asia',25,30,'H','25–30 days','P',[19,2.6,3.1,0.2,2.1],'Iron, vitamin A','Grows so fast it can be cut within a month and regrows after cutting.','Ipomoea aquatica'],
+['Swiss chard','Beta vulgaris subsp. vulgaris','L','CS','Mediterranean',10,24,'M','50–60 days','P',[19,1.8,3.7,0.2,1.6],'Vitamin K, magnesium','Its stems come in white, red, yellow and pink ("rainbow chard").','Chard'],
+['Pak choi (Bok choy)','Brassica rapa subsp. chinensis','L','CST','China',13,24,'M','30–45 days','P',[13,1.5,2.2,0.2,1],'Vitamin C, calcium','Baby pak choi can be harvested in about 30 days.','Bok choy'],
+['Arugula (Rocket)','Eruca vesicaria','L','CS','Mediterranean',10,21,'M','21–40 days','P',[25,2.6,3.7,0.7,1.6],'Vitamin K, nitrates','Its peppery taste gets stronger in hot weather.','Eruca vesicaria'],
+['Amaranth leaves','Amaranthus spp.','L','TS','Americas / Asia',22,32,'M','25–40 days','P',[23,2.5,4,0.3,null],'Iron, calcium, vitamin C','The same plants give edible seeds, a gluten-free pseudo-cereal.','Amaranth'],
+['Watercress','Nasturtium officinale','L','CH','Europe / Asia',10,20,'H','50–60 days','P',[11,2.3,1.3,0.1,0.5],'Vitamin K, vitamin C','It grows naturally in clean, flowing spring water.'],
+['Sweet potato leaves','Ipomoea batatas (leaves)','L','T','Central & South America',21,30,'M','Harvest after 6 weeks','P',[42,2.5,8.8,0.3,5.3],'Vitamin A, iron, fibre','The leaves of the sweet potato plant are a nutritious green across Asia and Africa.','Sweet potato'],
+// ---------- Roots & tubers ----------
+['Potato','Solanum tuberosum','R','CHS','Andes (Peru & Bolivia)',15,20,'M','70–120 days','P',[77,2,17,0.1,2.2],'Potassium, vitamin C, vitamin B6','In 1995 the potato became the first vegetable grown in space.'],
+['Sweet potato','Ipomoea batatas','R','TS','Central & South America',21,29,'M','90–150 days','B',[86,1.6,20,0.1,3],'Beta-carotene, fibre','Orange varieties are one of the richest plant sources of vitamin A.'],
+['Cassava (Manioc)','Manihot esculenta','R','T','South America (Brazil)',25,29,'L','8–18 months','F',[160,1.4,38,0.3,1.8],'Carbohydrate energy, vitamin C','Raw cassava contains compounds that release cyanide; it must be peeled and properly cooked.','Cassava'],
+['Yam','Dioscorea spp.','R','T','West Africa / Southeast Asia',25,30,'M','7–10 months','F',[118,1.5,28,0.2,4.1],'Potassium, fibre','West Africa grows the vast majority of the world\'s yams.','Yam (vegetable)'],
+['Taro','Colocasia esculenta','R','T','Southeast Asia',21,27,'H','7–12 months','B',[112,1.5,26,0.2,4.1],'Fibre, potassium','Raw taro contains irritating calcium oxalate crystals; always cook it well.'],
+['Carrot','Daucus carota subsp. sativus','R','CSH','Central Asia (Afghanistan)',15,21,'M','70–80 days','P',[41,0.9,9.6,0.2,2.8],'Beta-carotene (vitamin A)','Early carrots were purple or yellow; orange carrots became popular in the 1600s.'],
+['Beetroot','Beta vulgaris','R','CSH','Mediterranean',15,21,'M','55–70 days','P',[43,1.6,9.6,0.2,2.8],'Folate, nitrates','The leaves are edible and very nutritious.','Beetroot'],
+['Radish','Raphanus sativus','R','CSHT','Europe & Asia',10,21,'M','22–50 days','P',[16,0.7,3.4,0.1,1.6],'Vitamin C','Some varieties are ready in about three weeks, one of the fastest crops there is.'],
+['Turnip','Brassica rapa subsp. rapa','R','C','Europe / West Asia',10,21,'M','40–60 days','B',[28,0.9,6.4,0.1,1.8],'Vitamin C','In Ireland, the first jack-o\'-lanterns were carved from turnips.'],
+['Parsnip','Pastinaca sativa','R','C','Europe & Asia',10,21,'M','100–130 days','B',[75,1.2,18,0.3,4.9],'Fibre, vitamin C, folate','Before cane sugar was common, Europeans used parsnips to sweeten food.'],
+['Lotus root','Nelumbo nucifera (rhizome)','R','TS','Asia',23,30,'H','5–6 months','F',[74,2.6,17,0.1,4.9],'Vitamin C, fibre','Its cross-section shows a lace-like pattern of air channels.','Nelumbo nucifera'],
+// ---------- Fruits ----------
+['Banana','Musa acuminata (cultivars)','F','TS','Southeast Asia / New Guinea',26,30,'H','9–12 months','T',[89,1.1,23,0.3,2.6],'Potassium, vitamin B6','The banana "tree" is actually a giant herb, and the fruit is botanically a berry.'],
+['Mango','Mangifera indica','F','TS','South Asia',24,30,'M','3–5 years to fruit','T',[60,0.8,15,0.4,1.6],'Vitamin C, vitamin A','The national fruit of India, Pakistan and the Philippines.'],
+['Papaya','Carica papaya','F','T','Central America',22,32,'M','6–11 months','T',[43,0.5,11,0.3,1.7],'Vitamin C, folate, papain enzyme','It can fruit within a year of planting from seed.'],
+['Pineapple','Ananas comosus','F','T','South America (Paraguay / Brazil)',22,32,'L','18–24 months','P',[50,0.5,13,0.1,1.4],'Vitamin C, manganese, bromelain','Twist off the leafy crown, root it in water and you can grow a new plant.'],
+['Jackfruit','Artocarpus heterophyllus','F','T','South India (Western Ghats)',24,32,'H','3–8 years to bear','T',[95,1.7,23,0.6,1.5],'Vitamin C, potassium','The largest tree-borne fruit, sometimes over 40 kg. Young jackfruit ("polos") is cooked as a vegetable.'],
+['Guava','Psidium guajava','F','TS','Central America',23,28,'M','2–4 years','T',[68,2.6,14,1,5.4],'Very high vitamin C, fibre','One guava provides more than twice the daily vitamin C an adult needs.'],
+['Passion fruit','Passiflora edulis','F','TS','South America',20,30,'M','12–18 months','B',[97,2.2,23,0.7,10.4],'Fibre, vitamin C, vitamin A','Missionaries named it after symbols of the Passion they saw in its flower.'],
+['Avocado','Persea americana','F','TS','Mexico / Central America',20,30,'M','3–4 years (grafted)','T',[160,2,8.5,14.7,6.7],'Healthy fats, fibre, potassium','Botanically a large berry with a single seed.'],
+['Orange','Citrus × sinensis','F','ST','Southern China / Southeast Asia',15,30,'M','3–5 years','T',[47,0.9,12,0.1,2.4],'Vitamin C, folate','The sweet orange is an ancient hybrid of the pomelo and the mandarin.'],
+['Lemon','Citrus × limon','F','ST','Northeast India / Myanmar / China',15,30,'M','About 3 years','P',[29,1.1,9.3,0.3,2.8],'Vitamin C','In warm climates lemon trees can flower and fruit all year round.'],
+['Lime','Citrus × aurantiifolia','F','TS','Southeast Asia',20,30,'M','About 3 years','P',[30,0.7,10.5,0.2,2.8],'Vitamin C','British sailors were nicknamed "limeys" after lime rations against scurvy.'],
+['Mandarin','Citrus reticulata','F','ST','China',15,30,'M','3–4 years','T',[53,0.8,13.3,0.3,1.8],'Vitamin C, vitamin A','Its loose rind makes it the easiest citrus to peel.','Mandarin orange'],
+['Grapefruit','Citrus × paradisi','F','S','Barbados (natural hybrid)',18,30,'M','4–6 years','T',[42,0.8,10.7,0.1,1.6],'Vitamin C','Grapefruit interacts with many medicines; ask a doctor or pharmacist if you take any.'],
+['Pomelo','Citrus maxima','F','TS','Southeast Asia',22,30,'M','4–6 years','T',[38,0.8,9.6,0,1],'Vitamin C','The largest of all citrus fruits.'],
+['Apple','Malus domestica','F','CH','Central Asia (Kazakhstan)',13,24,'M','2–5 years','T',[52,0.3,13.8,0.2,2.4],'Fibre, vitamin C','Apple trees need a period of winter cold ("chill hours") to flower properly.'],
+['Pear','Pyrus communis','F','CH','Europe & West Asia',13,24,'M','3–6 years','T',[57,0.4,15,0.1,3.1],'Fibre, vitamin C','Pears ripen best after picking, not on the tree.'],
+['Peach','Prunus persica','F','CS','China',15,27,'M','2–4 years','T',[39,0.9,9.5,0.3,1.5],'Vitamin C, vitamin A','In China the peach is a symbol of long life.'],
+['Plum','Prunus domestica','F','C','Europe & West Asia',13,24,'M','3–6 years','T',[46,0.7,11.4,0.3,1.4],'Vitamin C, vitamin K','Dried plums are prunes.'],
+['Cherry','Prunus avium','F','C','Europe & West Asia',13,24,'M','4–7 years','T',[63,1.1,16,0.2,2.1],'Vitamin C, antioxidants','Cherry trees need cold winters to set fruit.'],
+['Apricot','Prunus armeniaca','F','CSA','Central Asia / China',15,27,'L','3–4 years','T',[48,1.4,11,0.4,2],'Vitamin A, potassium','Apricots spread west along the ancient Silk Road.'],
+['Grape','Vitis vinifera','F','SCA','Caucasus / Near East',15,30,'L','2–3 years','B',[69,0.7,18,0.2,0.9],'Vitamin K, resveratrol','Grapes have been cultivated for more than 6,000 years.'],
+['Strawberry','Fragaria × ananassa','F','CSH','Europe (hybrid of American species)',15,26,'M','60–90 days after planting','P',[32,0.7,7.7,0.3,2],'Vitamin C, manganese','The only common fruit that carries its seeds on the outside.'],
+['Blueberry','Vaccinium corymbosum','F','C','North America',15,25,'M','2–3 years','P',[57,0.7,14.5,0.3,2.4],'Antioxidants, vitamin K','Needs acidic soil (pH 4.5–5.5) to thrive.'],
+['Raspberry','Rubus idaeus','F','C','Europe & Asia',15,25,'M','1–2 years','B',[52,1.2,12,0.7,6.5],'Fibre, vitamin C','Each raspberry is made of about 100 tiny fruits called drupelets.'],
+['Watermelon','Citrullus lanatus','F','TSA','Africa',22,32,'M','70–90 days','B',[30,0.6,7.6,0.2,0.4],'Vitamin C, lycopene','About 92% water.'],
+['Melon (Cantaloupe)','Cucumis melo','F','SAT','Africa / South Asia',22,30,'M','80–90 days','B',[34,0.8,8.2,0.2,0.9],'Vitamin A, vitamin C','Ancient Egyptians cultivated melons thousands of years ago.','Cantaloupe'],
+['Pomegranate','Punica granatum','F','SA','Iran',20,35,'L','2–3 years','T',[83,1.7,18.7,1.2,4],'Vitamin C, vitamin K, antioxidants','A single fruit can hold hundreds of juicy seeds (arils).'],
+['Fig','Ficus carica','F','SA','Middle East',18,30,'L','2–3 years','P',[74,0.8,19,0.3,2.9],'Fibre, potassium','One of the first plants ever cultivated by humans.','Common fig'],
+['Date palm','Phoenix dactylifera','F','A','Middle East / North Africa',25,40,'M','4–8 years','T',[277,1.8,75,0.2,6.7],'Potassium, natural sugars','Thrives in hot deserts where few other crops can, if roots reach water.','Date palm'],
+['Kiwifruit','Actinidia deliciosa','F','CS','China',15,25,'M','3–5 years','B',[61,1.1,14.7,0.5,3],'Vitamin C, vitamin K','It was called "Chinese gooseberry" before New Zealand growers renamed it.'],
+['Rambutan','Nephelium lappaceum','F','T','Malay Archipelago',22,32,'H','5–6 years','T',null,'Vitamin C','Its name comes from the Malay word "rambut", meaning hair.'],
+['Mangosteen','Garcinia mangostana','F','T','Malay Archipelago',25,35,'H','6–10 years','T',null,'Antioxidants, fibre','Often called the "queen of fruits".'],
+['Durian','Durio zibethinus','F','T','Borneo / Sumatra',24,32,'H','5–7 years','T',[147,1.5,27,5.3,3.8],'Energy, potassium, B vitamins','So pungent it is banned in many hotels and on public transport in Southeast Asia.'],
+['Lychee','Litchi chinensis','F','ST','Southern China',20,30,'M','3–5 years','T',[66,0.8,16.5,0.4,1.3],'Vitamin C','Fresh lychees were raced by horseback to the Chinese imperial court.'],
+['Dragon fruit','Selenicereus undatus','F','TSA','Central America',20,30,'L','1–2 years','P',[60,1.2,13,0,3],'Fibre, vitamin C','It grows on a climbing cactus whose flowers open only at night.','Pitaya'],
+['Wood apple','Limonia acidissima','F','TA','South Asia',25,35,'L','5–7 years','T',null,'Fibre, vitamin C','In Sri Lanka its pulp becomes a favourite drink, "divul kiri".','Limonia'],
+['Soursop','Annona muricata','F','T','Caribbean / Central America',25,30,'H','3–5 years','T',[66,1,16.8,0.3,3.3],'Vitamin C, fibre','Its seeds are toxic and should never be eaten.'],
+['Sugar apple','Annona squamosa','F','T','Tropical Americas',25,30,'M','3–4 years','T',[94,2.1,23.6,0.3,4.4],'Vitamin C, vitamin B6','Eat only the flesh; the seeds are toxic.'],
+['Star fruit','Averrhoa carambola','F','T','Southeast Asia',22,32,'M','3–4 years','T',[31,1,6.7,0.3,2.8],'Vitamin C','People with kidney disease must avoid it: it contains a toxin their kidneys cannot clear.','Carambola'],
+['Tamarind','Tamarindus indica','F','TA','Tropical Africa',25,35,'L','6–8 years','T',[239,2.8,62.5,0.6,5.1],'Potassium, magnesium','Its sour pulp flavours curries, chutneys and drinks across Asia.'],
+['Coconut','Cocos nucifera','N','T','Indo-Pacific',27,32,'H','6–10 years to bear','T',[354,3.3,15,33,9],'Healthy fats, fibre, manganese','Sri Lankans call it the "tree of life": food, oil, fibre, timber and roofing from one palm.'],
+// ---------- Cereals & grains ----------
+['Rice','Oryza sativa','G','TS','China / South Asia',20,35,'H','105–150 days','F',[365,7.1,80,0.7,1.3],'Carbohydrate energy, B vitamins','Rice is the staple food of more than half the world\'s population.'],
+['Wheat','Triticum aestivum','G','CAS','Fertile Crescent (Middle East)',12,25,'L','110–130 days','F',[340,13.2,72,2.5,10.7],'Fibre, protein, B vitamins','Wheat covers more of the world\'s farmland than any other crop.'],
+['Maize (Corn)','Zea mays','G','TSC','Mexico',18,32,'M','80–110 days','B',[365,9.4,74,4.7,7.3],'Carbohydrate, fibre, magnesium','Domesticated from a wild grass called teosinte about 9,000 years ago.','Maize'],
+['Barley','Hordeum vulgare','G','CAH','Fertile Crescent',12,25,'L','90–120 days','F',[354,12.5,73.5,2.3,17.3],'Fibre (beta-glucan), selenium','One of the very first grains people ever cultivated.'],
+['Sorghum','Sorghum bicolor','G','ATS','Africa',25,35,'L','100–120 days','F',[329,10.6,72,3.5,6.7],'Protein, fibre, iron','Extremely drought tolerant; a staple grain in dry regions of Africa and Asia.'],
+['Millet (Pearl / Proso)','Pennisetum glaucum / Panicum miliaceum','G','ATS','Africa / Asia',25,35,'L','60–90 days','F',[378,11,73,4.2,8.5],'Magnesium, fibre','Grows on poor, dry soils where most cereals fail.','Millet'],
+['Finger millet (Kurakkan)','Eleusine coracana','G','TAH','East Africa (Ethiopia / Uganda)',20,30,'L','90–120 days','F',[336,7.3,72,1.3,3.6],'Exceptionally high calcium','Kurakkan roti and "thalapa" are traditional Sri Lankan foods made from finger millet.','Eleusine coracana'],
+['Oats','Avena sativa','G','CH','Near East / Europe',15,25,'M','90–120 days','F',[389,16.9,66,6.9,10.6],'Fibre (beta-glucan), protein','Oats were once grown mainly to feed horses.','Oat'],
+['Rye','Secale cereale','G','CH','Turkey / Central Asia',12,24,'L','100–120 days','F',[338,10.3,76,1.6,15.1],'Fibre, magnesium','One of the most cold-tolerant cereals.'],
+['Quinoa','Chenopodium quinoa','G','HA','Andes',15,25,'L','90–120 days','B',[368,14.1,64,6.1,7],'Complete protein, magnesium','A seed rather than a true grain; 2013 was the UN International Year of Quinoa.'],
+['Buckwheat','Fagopyrum esculentum','G','CH','China / Central Asia',15,25,'M','70–90 days','B',[343,13.3,71.5,3.4,10],'Protein, magnesium','Despite the name, it is not related to wheat and is naturally gluten-free.'],
+['Teff','Eragrostis tef','G','HA','Ethiopia',15,27,'L','90–120 days','F',[367,13.3,73,2.4,8],'Iron, calcium','Teff grains are tiny; it is the base of Ethiopia\'s injera flatbread.'],
+['Amaranth (grain)','Amaranthus caudatus / hypochondriacus','G','TSH','Central & South America',20,30,'L','90–120 days','B',[371,13.6,65,7,6.7],'Protein, iron, magnesium','A sacred food of the Aztecs.','Amaranth grain'],
+// ---------- Legumes & pulses ----------
+['Green bean','Phaseolus vulgaris','P','TSC','Central & South America',18,28,'M','50–60 days','P',[31,1.8,7,0.2,2.7],'Vitamin K, vitamin C, fibre','Pole beans climb and save space; bush beans stay compact.'],
+['Long bean (Yardlong bean)','Vigna unguiculata subsp. sesquipedalis','P','T','Southeast Asia',25,35,'M','60–70 days','B',[47,2.8,8.4,0.4,null],'Vitamin C, folate','Pods can grow 50 to 90 cm long.','Yardlong bean'],
+['Chickpea','Cicer arietinum','P','AS','Turkey (Fertile Crescent)',18,28,'L','90–120 days','F',[364,19.3,61,6,17.4],'Protein, fibre, folate','Hummus and many Sri Lankan "kadala" dishes are made from chickpeas.'],
+['Lentil','Lens culinaris','P','ASC','Near East',15,25,'L','80–110 days','F',[352,24.6,63,1.1,10.7],'Protein, iron, folate','One of the oldest crops on earth, cultivated for over 9,000 years.'],
+['Mung bean','Vigna radiata','P','TS','India',25,35,'L','60–90 days','B',[347,23.9,62.6,1.2,16.3],'Protein, folate','Sprouted mung beans are the "bean sprouts" in many Asian dishes.'],
+['Cowpea','Vigna unguiculata','P','TA','West Africa',25,35,'L','60–90 days','B',[336,23.5,60,1.3,10.6],'Protein, folate','Drought tolerant and nitrogen-fixing, a lifeline crop in the African Sahel.'],
+['Soybean','Glycine max','P','STC','China',20,30,'M','90–120 days','F',[446,36.5,30,19.9,9.3],'Complete protein, oil, iron','Most of the world\'s soy is used for animal feed and oil.'],
+['Peanut (Groundnut)','Arachis hypogaea','P','TS','South America (Bolivia / Argentina)',25,30,'M','100–130 days','B',[567,25.8,16.1,49.2,8.5],'Protein, healthy fats, niacin','It flowers above ground, then pushes its pods into the soil to ripen.','Peanut'],
+['Garden pea','Pisum sativum','P','CH','Mediterranean / Near East',13,21,'M','60–70 days','P',[81,5.4,14.5,0.4,5.1],'Protein, vitamin C, vitamin K','Gregor Mendel discovered the laws of genetics by breeding peas.','Pea'],
+['Kidney bean','Phaseolus vulgaris','P','TSC','Central & South America',18,28,'M','90–100 days','B',[333,23.6,60,0.8,15.2],'Protein, fibre, iron','Raw or undercooked kidney beans are toxic: boil them hard for at least 10 minutes.'],
+['Pigeon pea','Cajanus cajan','P','TA','India',20,35,'L','4–6 months','B',[343,21.7,62.8,1.5,15],'Protein, folate','A perennial shrub that keeps producing pods for several years.'],
+['Black gram (Urad)','Vigna mungo','P','TS','India',25,35,'L','80–90 days','F',[341,25.2,59,1.6,18.3],'Protein, iron','The key ingredient in dosa, idli and "ulundu vadai" batter.','Vigna mungo'],
+['Fava bean (Broad bean)','Vicia faba','P','CSH','Near East',13,24,'M','80–100 days','B',[341,26,58,1.5,25],'Protein, folate','People with G6PD deficiency must avoid fava beans (a condition called favism).','Vicia faba'],
+// ---------- Herbs & spices ----------
+['Ginger','Zingiber officinale','H','TS','Maritime Southeast Asia',22,30,'M','8–10 months','P',[80,1.8,18,0.8,2],'Gingerol','You can sprout a piece of supermarket ginger in a pot.'],
+['Turmeric','Curcuma longa','H','T','South Asia',20,30,'H','8–10 months','P',[312,9.7,67,3.3,22.7],'Curcumin (dried spice values)','India grows most of the world\'s turmeric.'],
+['Ceylon cinnamon','Cinnamomum verum','H','T','Sri Lanka',25,32,'H','2–3 years to first harvest','T',[247,4,81,1.2,53],'Fibre, manganese (dried spice)','True cinnamon is native to Sri Lanka; the spice is the rolled inner bark.','Cinnamomum verum'],
+['Black pepper','Piper nigrum','H','T','Kerala (Western Ghats, India)',23,32,'H','3–4 years','B',[251,10.4,64,3.3,25.3],'Piperine, manganese (dried)','Once so valuable it was traded as "black gold".'],
+['Cardamom','Elettaria cardamomum','H','TH','Western Ghats (India / Sri Lanka)',18,25,'H','2–3 years','B',[311,10.8,68,6.7,28],'Fibre, manganese (dried)','The third most expensive spice by weight, after saffron and vanilla.'],
+['Clove','Syzygium aromaticum','H','T','Maluku Islands (Indonesia)',22,30,'H','5–7 years','T',[274,6,65.5,13,33.9],'Eugenol, manganese (dried)','Cloves are the dried, unopened flower buds of a tree.'],
+['Nutmeg & mace','Myristica fragrans','H','T','Banda Islands (Indonesia)',22,32,'H','7–9 years','T',[525,5.8,49,36,20.8],'Myristicin (harmful in large amounts)','One fruit gives two spices: nutmeg (the seed) and mace (its red lacy covering).','Nutmeg'],
+['Vanilla','Vanilla planifolia','H','T','Mexico',21,32,'H','3–4 years','B',null,'Vanillin','Each flower opens for a single day and must be hand-pollinated outside Mexico.'],
+['Saffron','Crocus sativus','H','SA','Greece / Iran',15,25,'L','3–4 months (autumn bloom)','P',[310,11.4,65,5.9,3.9],'Crocin, safranal','The world\'s most expensive spice: about 150 flowers make a single gram.'],
+['Basil','Ocimum basilicum','H','TS','India / tropical Asia',20,30,'M','50–75 days','P',[23,3.2,2.7,0.6,1.6],'Vitamin K','Holy basil (tulsi) is a sacred close relative grown at many South Asian homes.'],
+['Mint','Mentha spp.','H','CSH','Europe & Asia',15,25,'H','60–90 days','P',[70,3.8,14.9,0.9,8],'Vitamin A, menthol','Mint spreads aggressively, so grow it in its own pot.','Mentha'],
+['Coriander (Cilantro)','Coriandrum sativum','H','STC','Mediterranean / Near East',17,27,'M','45–70 days','P',[23,2.1,3.7,0.5,2.8],'Vitamin K, vitamin A','Some people find it tastes like soap because of a gene affecting smell.','Coriander'],
+['Curry leaf','Murraya koenigii','H','TS','India / Sri Lanka',20,35,'M','1–2 years','P',null,'Antioxidants','Essential to Sri Lankan and South Indian cooking; best used fresh.','Murraya koenigii'],
+['Lemongrass','Cymbopogon citratus','H','T','South & Southeast Asia',20,32,'M','3–4 months','P',[99,1.8,25.3,0.5,null],'Citral','A close relative, citronella grass, is the source of citronella oil.','Cymbopogon citratus'],
+['Pandan','Pandanus amaryllifolius','H','T','Southeast Asia',22,32,'H','6 months','P',null,'Aromatic compounds','Its leaves give a vanilla-like scent to rice and desserts across Asia.','Pandanus amaryllifolius'],
+['Rosemary','Salvia rosmarinus','H','SA','Mediterranean',15,25,'L','80–100 days','P',[131,3.3,20.7,5.9,14.1],'Antioxidants','Thrives in dry, poor soil; overwatering is the usual way to kill it.','Rosemary'],
+['Thyme','Thymus vulgaris','H','SC','Mediterranean',15,25,'L','80–90 days','P',[101,5.6,24.5,1.7,14],'Vitamin C, vitamin K','Its tiny flowers are a favourite of honeybees.'],
+['Oregano','Origanum vulgare','H','SC','Mediterranean',15,25,'L','80–90 days','P',[265,9,69,4.3,42.5],'Antioxidants (dried)','Its name is often said to mean "joy of the mountain" in Greek.'],
+['Parsley','Petroselinum crispum','H','CS','Mediterranean',15,24,'M','70–90 days','P',[36,3,6.3,0.8,3.3],'Very high vitamin K, vitamin C','Curly and flat-leaf (Italian) are its two main types.'],
+['Dill','Anethum graveolens','H','CS','Mediterranean / West Asia',15,25,'M','40–60 days','P',[43,3.5,7,1.1,2.1],'Vitamin C, vitamin A','Both its feathery leaves and its seeds are used.'],
+['Fenugreek','Trigonella foenum-graecum','H','SAT','Mediterranean / West Asia',18,30,'L','30 days (leaves), 3–4 months (seeds)','P',[323,23,58,6.4,24.6],'Protein, fibre, iron (seeds)','Its leaves (methi) are eaten as a green; its seeds flavour curries.'],
+['Cumin','Cuminum cyminum','H','AS','Middle East / India',25,30,'L','100–120 days','B',[375,17.8,44,22.3,10.5],'Iron (dried)','Ancient Egyptians used cumin in food and in mummification.'],
+['Stevia','Stevia rebaudiana','H','ST','Paraguay / Brazil',20,30,'M','3–4 months','P',null,'Steviol glycosides (zero-calorie sweetness)','Its sweet compounds are around 200 to 300 times sweeter than sugar.','Stevia rebaudiana'],
+// ---------- Nuts & oilseeds ----------
+['Cashew','Anacardium occidentale','N','T','Northeast Brazil',24,32,'M','3–5 years','T',[553,18.2,30.2,43.9,3.3],'Healthy fats, magnesium, copper','The nut hangs below a fleshy "cashew apple"; raw shells contain a skin-burning oil.','Cashew'],
+['Almond','Prunus dulcis','N','SA','Iran / Central Asia',15,30,'L','3–4 years','T',[579,21.2,21.6,49.9,12.5],'Vitamin E, magnesium','Almond orchards depend heavily on honeybees for pollination.'],
+['Walnut','Juglans regia','N','C','Central Asia / Persia',15,27,'M','4–7 years','T',[654,15.2,13.7,65.2,6.7],'Omega-3 fat (ALA)','Walnuts are one of the best plant sources of omega-3 fat.','Juglans regia'],
+['Sunflower','Helianthus annuus','N','CSA','North America',18,28,'L','80–120 days','B',[584,20.8,20,51.5,8.6],'Vitamin E, selenium (seeds)','Young sunflower heads track the sun; mature heads face east.','Common sunflower'],
+['Sesame','Sesamum indicum','N','TAS','Africa / India',25,30,'L','90–130 days','B',[573,17.7,23.4,49.7,11.8],'Calcium, healthy fats','"Open sesame" refers to how the ripe pods burst open.'],
+['Oil palm','Elaeis guineensis','N','T','West Africa',24,32,'H','3–4 years','F',null,'Palm oil','Produces more oil per hectare than any other oil crop.','Elaeis guineensis'],
+['Olive','Olea europaea','N','SA','Mediterranean',15,30,'L','3–5 years','T',[115,0.8,6.3,10.7,3.2],'Monounsaturated fat (cured olives)','Some living olive trees are believed to be over 2,000 years old.'],
+['Mustard','Brassica juncea','N','CSA','Himalayan region',10,25,'L','80–95 days','B',[508,26,28,36,12.2],'Selenium (seeds)','Mustard greens are eaten as a vegetable too.','Brassica juncea'],
+['Rapeseed (Canola)','Brassica napus','N','C','Europe',10,25,'M','90–110 days','F',null,'Canola oil','Canola is a Canadian-bred rapeseed low in erucic acid.','Rapeseed'],
+['Flax (Linseed)','Linum usitatissimum','N','C','Fertile Crescent',10,25,'M','90–110 days','F',[534,18.3,28.9,42.2,27.3],'Omega-3, fibre','The same plant gives linseed oil and linen fabric.','Flax'],
+['Macadamia','Macadamia integrifolia','N','ST','Australia',18,30,'M','4–7 years','T',[718,7.9,13.8,75.8,8.6],'Monounsaturated fat','Macadamia nuts are toxic to dogs.'],
+['Pistachio','Pistacia vera','N','AS','Iran / Central Asia',20,38,'L','5–7 years','T',[560,20.2,27.2,45.3,10.6],'Protein, vitamin B6','Ripe shells split open naturally.'],
+['Hazelnut','Corylus avellana','N','C','Europe & West Asia',12,24,'M','4–6 years','T',[628,15,16.7,60.8,9.7],'Vitamin E','Turkey grows most of the world\'s hazelnuts.'],
+['Chia','Salvia hispanica','N','SA','Mexico / Guatemala',16,30,'L','90–120 days','B',[486,16.5,42,30.7,34.4],'Fibre, omega-3','Chia seeds can absorb many times their weight in water.','Salvia hispanica'],
+// ---------- Beverage crops ----------
+['Tea','Camellia sinensis','B','HTS','Southwest China / Assam',13,30,'H','About 3 years to first plucking','F',null,'Catechins, caffeine','Ceylon tea from Sri Lanka\'s highlands is famous worldwide.','Camellia sinensis'],
+['Coffee (Arabica)','Coffea arabica','B','HT','Ethiopia',15,24,'M','3–4 years','T',null,'Caffeine, chlorogenic acids','Each coffee "bean" is the seed of a red, cherry-like fruit.','Coffea arabica'],
+['Coffee (Robusta)','Coffea canephora','B','T','Central & West Africa',22,30,'H','3–4 years','T',null,'Caffeine (about twice arabica)','More disease-resistant and grows at lower altitudes than arabica.','Coffea canephora'],
+['Cocoa','Theobroma cacao','B','T','Amazon basin',21,32,'H','3–5 years','T',null,'Flavanols, theobromine','Its flowers and pods grow directly from the trunk.','Theobroma cacao'],
+['Yerba mate','Ilex paraguariensis','B','S','Paraguay / Southern Brazil',15,25,'H','4–5 years','T',null,'Caffeine, polyphenols','South America\'s traditional drink, sipped through a metal straw (bombilla).'],
+// ---------- Fibre & industrial ----------
+['Cotton','Gossypium spp.','I','TSA','Americas, Africa & South Asia (independently)',21,30,'M','150–180 days','F',null,'Cellulose fibre','Cotton fibre is almost pure cellulose.','Cotton'],
+['Rubber','Hevea brasiliensis','I','T','Amazon basin',25,34,'H','5–7 years to tapping','F',null,'Natural latex','Rubber seedlings reached Sri Lanka in 1876, after seeds were taken from Brazil.','Hevea brasiliensis'],
+['Sugarcane','Saccharum officinarum','I','TS','New Guinea',20,35,'H','10–18 months','F',null,'Sucrose','Sugarcane supplies about 80% of the world\'s sugar.'],
+['Sugar beet','Beta vulgaris subsp. vulgaris (Altissima)','I','C','Europe',15,25,'M','5–6 months','F',null,'Sucrose','Supplies roughly a fifth of the world\'s sugar.'],
+['Jute','Corchorus spp.','I','T','Bengal (South Asia)',24,37,'H','100–120 days','F',null,'Bast fibre','Nicknamed the "golden fibre" for its colour and value.'],
+['Bamboo','Bambusoideae','I','TS','Asia',20,35,'H','3–5 years','F',null,'Timber, fibre, edible shoots','Some species can grow almost a metre in a single day.']
+];
+
+/* ================= SERVICES ================= */
+const SVC_GROUPS=[
+ ['iot','IoT & Smart Sensing','Field sensors and networks that measure your farm every minute.'],
+ ['drone','Drones & Aerial Operations','Spraying, seeding, scouting and imaging from the air.'],
+ ['map','LiDAR, GIS & Field Mapping','Centimetre-level maps of terrain, drainage and every plant.'],
+ ['cea','Smart Greenhouse & Controlled Environment','Greenhouses, vertical farms and hydroponics that run themselves.'],
+ ['water','Irrigation & Water Management','Deliver exactly the water each zone needs, automatically.'],
+ ['soft','Farm Software & Platforms','The digital backbone of a modern farm or agribusiness.'],
+ ['ai','Data, AI & Remote Sensing','Turn satellite, drone and sensor data into decisions.'],
+ ['mkt','Market Intelligence & Agri-Economics','Know what to grow, when to sell and where the demand is.'],
+ ['live','Livestock, Dairy & Aquaculture Tech','Monitoring and automation for animals and fish.'],
+ ['chain','Post-Harvest, Cold Chain & Traceability','Protect quality and prove origin from farm to fork.'],
+ ['sec','Agri Cybersecurity & Infrastructure','Secure and reliable networks for connected farms.'],
+ ['edu','Consulting, Training & Support','Strategy, skills and hands-on help.']
+];
+const SERVICES=[
+ ['iot','Soil moisture & temperature sensor networks','Multi-depth probes that show exactly when and where to irrigate.',['Site survey and probe placement','Live dashboard and alerts','Calibration for your soil type'],['LoRaWAN','NB-IoT','Capacitance probes']],
+ ['iot','Soil NPK, pH & EC monitoring','Continuous soil chemistry readings to guide fertiliser decisions.',['Sensor installation','Lab-calibrated baselines','Nutrient trend reports'],['Ion-selective sensors','EC/pH probes']],
+ ['iot','On-farm weather stations','Rain, wind, humidity, solar radiation and leaf wetness at your own field.',['Station installation','Disease-risk models from leaf wetness','Evapotranspiration estimates'],['Ultrasonic anemometer','Tipping-bucket rain gauge']],
+ ['iot','LoRaWAN farm network design','Long-range, low-power wireless coverage across large estates.',['Coverage planning','Gateways and backhaul','Device onboarding'],['LoRaWAN','4G/LTE','Solar power']],
+ ['iot','Water tank & reservoir level monitoring','Never run dry: live levels and pump alerts on your phone.',['Ultrasonic level sensors','Pump control integration'],['Ultrasonic','Relay control']],
+ ['iot','Pest trap & insect monitoring','Camera traps that count pests automatically and warn early.',['Smart pheromone traps','AI insect counting'],['Computer vision','Edge AI']],
+ ['iot','Custom IoT hardware development','Purpose-built devices designed and manufactured for your use case.',['Prototype to production','Firmware and OTA updates','Enclosure design for field conditions'],['ESP32','STM32','IP67 design']],
+ ['drone','Precision spraying drones','Targeted spraying of fertilisers and crop protection products with less waste and no trampling.',['Variable-rate application maps','Licensed pilots and compliant operations','Spray logs for records'],['RTK GPS','Variable-rate nozzles']],
+ ['drone','Drone seeding & spreading','Fast seeding of cover crops, rice and granular fertiliser over large or wet fields.',['Granular spreader drones','Flight planning'],['Spreader payload','RTK']],
+ ['drone','Multispectral crop health scouting','NDVI and NDRE maps that reveal stress before it is visible to the eye.',['Multispectral flights','Stress-zone reports','Ground-truth scouting'],['Multispectral camera','NDVI','NDRE']],
+ ['drone','Thermal imaging','Spot irrigation failures, water stress and livestock from heat signatures.',['Thermal surveys','Irrigation leak detection'],['Radiometric thermal']],
+ ['drone','Plant counting & stand assessment','Count every plant or tree and measure gaps for replanting.',['Orthomosaic','Automated counts per block'],['Photogrammetry','AI detection']],
+ ['drone','Drone fleet management & pilot training','Set up your own drone programme safely and legally.',['Fleet selection','Pilot training','Maintenance plans'],['Flight logging','Safety SOPs']],
+ ['map','LiDAR terrain & field mapping','High-density 3D scans that map ground level even under crop or canopy.',['Digital terrain and surface models','Contours and slope maps','Volume calculations'],['Airborne LiDAR','RTK/PPK']],
+ ['map','Drainage & land levelling design','Design drains, bunds and levelling from accurate elevation data.',['Flow accumulation analysis','Drain layout plans','Cut-and-fill estimates'],['Hydrological modelling','GIS']],
+ ['map','Orchard & plantation tree inventory','Count, measure and map every tree with height and canopy size.',['Tree-by-tree database','Canopy health index'],['LiDAR','Photogrammetry']],
+ ['map','Farm GIS & boundary mapping','Accurate digital maps of fields, blocks, roads and assets.',['Field boundaries','Asset layers','Area reports'],['QGIS','GNSS survey']],
+ ['map','Soil sampling grids & zone management','Map soil variability and create management zones for precision inputs.',['Grid or zone sampling plans','Lab result mapping','Prescription maps'],['Kriging','Zone clustering']],
+ ['cea','Smart greenhouse automation','Automatic control of ventilation, shading, misting, heating and irrigation.',['Climate controller','Sensor suite','Remote control app'],['PLC/MCU control','Climate sensors']],
+ ['cea','Hydroponic system design','NFT, DWC, drip and Dutch bucket systems designed for your crops.',['System design and build','Nutrient dosing automation','Grower training'],['EC/pH dosing','NFT','DWC']],
+ ['cea','Vertical & indoor farming','Multi-tier farms with LED lighting for leafy greens and herbs year-round.',['Layout and lighting design','Energy optimisation','Production planning'],['Full-spectrum LED','HVAC']],
+ ['cea','Aquaponics systems','Fish and plants in one recirculating system.',['System sizing','Water quality monitoring'],['RAS','Biofiltration']],
+ ['cea','Mushroom growing room automation','Humidity, CO₂ and temperature control for consistent mushroom crops.',['Climate automation','Contamination control'],['CO₂ sensors','Humidifiers']],
+ ['water','Smart drip & sprinkler irrigation','Automated irrigation scheduled by soil moisture, weather and crop stage.',['Zone design','Smart controllers','Water savings reports'],['Solenoid valves','Weather-based scheduling']],
+ ['water','Solar-powered pumping','Irrigation pumps that run on sunlight, cutting fuel and power costs.',['Pump and panel sizing','Remote monitoring'],['Solar PV','VFD']],
+ ['water','Fertigation systems','Inject nutrients through irrigation in exact doses.',['Dosing units','Recipe management'],['Venturi','Dosing pumps']],
+ ['water','Rainwater harvesting & storage design','Capture, store and reuse rainwater for crops and livestock.',['Catchment calculations','Storage design'],['Hydrology']],
+ ['water','Irrigation audits','Measure the efficiency and uniformity of your existing system.',['Uniformity tests','Leak and pressure checks','Upgrade plan'],['Distribution uniformity']],
+ ['soft','Farm management system (FMS)','Plan, record and analyse every operation: planting, inputs, labour and harvest.',['Field and crop records','Task scheduling','Cost tracking'],['Web and mobile','Offline mode']],
+ ['soft','Agri ERP for estates & cooperatives','Inventory, procurement, payroll and finance built for agriculture.',['Module setup','Data migration','Training'],['ERP','Role-based access']],
+ ['soft','Mobile apps for farmers','Simple apps in Sinhala, Tamil and English for advice, records and alerts.',['App design','Local language support'],['Android','iOS','Offline-first']],
+ ['soft','Marketplace & e-commerce for produce','Sell directly to buyers, restaurants and consumers online.',['Storefront','Order management','Delivery integration'],['Web','Payments integration']],
+ ['soft','Custom dashboards & integrations','Bring sensors, machines, weather and records into one screen.',['API integrations','Real-time dashboards'],['REST/MQTT','Time-series DB']],
+ ['ai','Satellite crop monitoring','Weekly vegetation health maps for every field from free and commercial satellites.',['NDVI time series','Anomaly alerts'],['Sentinel-2','Landsat']],
+ ['ai','Yield prediction','Forecast harvest volumes weeks ahead using weather, imagery and history.',['Field-level forecasts','Accuracy reporting'],['Machine learning','Crop models']],
+ ['ai','Disease & pest detection AI','Photograph a leaf and get an instant diagnosis and treatment guidance.',['Model training on local crops','Mobile app integration'],['Computer vision','Deep learning']],
+ ['ai','Weed detection & spot spraying','Find weeds in imagery and spray only where they are.',['Weed maps','Spot-spray prescriptions'],['Object detection']],
+ ['ai','Climate risk & drought analytics','Assess drought, flood and heat risk for fields and supply chains.',['Risk scores','Scenario reports'],['Climate data','GIS']],
+ ['ai','Agronomic decision support','Recommendations for planting dates, varieties and inputs from your data.',['Rules and models tuned to your farm'],['Decision models']],
+ ['mkt','Crop market & price analysis','Price trends, seasonality and margins for the crops you grow or plan to grow.',['Price dashboards','Seasonal selling windows'],['Time-series analysis']],
+ ['mkt','Demand forecasting','Estimate future demand to plan planting and avoid gluts.',['Demand models','Planting calendars'],['Forecasting']],
+ ['mkt','Export market research','Identify export opportunities, standards and buyers for your products.',['Market entry reports','Certification requirements'],['Trade data']],
+ ['mkt','Feasibility studies & business plans','Investor-ready plans for new farms, greenhouses and agri ventures.',['Financial models','Risk analysis'],['NPV/IRR']],
+ ['mkt','Crop selection & profitability modelling','Compare crops by cost, yield, price and risk for your land.',['Gross margin models','Sensitivity analysis'],['Scenario modelling']],
+ ['live','Smart livestock collars & tags','Track location, activity, rumination and health of animals.',['Tags and collars','Health alerts'],['GPS','Accelerometers']],
+ ['live','Dairy monitoring','Milk yield, heat detection and herd health in one dashboard.',['Parlour integration','Breeding alerts'],['Activity sensors']],
+ ['live','Poultry house automation','Climate, feed, water and lighting control for healthier flocks.',['Controllers','Remote alarms'],['Environmental control']],
+ ['live','Aquaculture water quality monitoring','Dissolved oxygen, pH and temperature with automatic aerator control.',['Probes and controllers','Alarm system'],['DO sensors','Aerator automation']],
+ ['chain','Cold chain monitoring','Temperature and humidity tracking from harvest to market.',['Data loggers','Excursion alerts'],['BLE/4G loggers']],
+ ['chain','Smart storage & warehouse monitoring','Prevent spoilage in grain stores and pack houses.',['Grain temperature cables','Gas sensors'],['CO₂','Temperature cables']],
+ ['chain','Traceability & QR provenance','Give every batch a scannable story from field to shelf.',['Batch tracking','Consumer QR pages'],['QR','Blockchain optional']],
+ ['chain','Quality grading with machine vision','Grade fruit and vegetables by size, colour and defects automatically.',['Camera grading line','Quality reports'],['Computer vision']],
+ ['sec','Farm network & connectivity','Reliable internet and wireless coverage across remote farms.',['Network design','Point-to-point links','Starlink/4G backup'],['Wi-Fi','LTE','Mesh']],
+ ['sec','OT & IoT cybersecurity for agriculture','Protect connected farms, greenhouses and processing plants from cyber attacks.',['Risk assessment','Network segmentation','Security monitoring'],['Zero trust','OT security']],
+ ['sec','Data backup & cloud hosting','Keep farm data safe, backed up and accessible.',['Cloud setup','Backup policies'],['Cloud','Encryption']],
+ ['edu','Digital transformation consulting','A step-by-step roadmap to modernise your farm or agribusiness.',['Current-state assessment','Technology roadmap','ROI estimates'],['Strategy']],
+ ['edu','Farmer & staff training','Hands-on training on sensors, drones, apps and data.',['Workshops','Field demonstrations','Training materials in local languages'],['Training']],
+ ['edu','Research & pilot projects','Partner with us to trial new technology on your farm.',['Trial design','Data collection and analysis'],['Field trials']],
+ ['edu','Maintenance & support plans','Keep systems running with monitoring, repairs and updates.',['Remote monitoring','On-site visits'],['SLA support']]
+];
+
+/* ================= LEARNING HUB ================= */
+const LEVELS=['Foundations','Practitioner','Advanced'];
+const LESSONS=[
+ [0,'What is agriculture?','Agriculture is the cultivation of plants, animals and fungi for food, fibre, fuel and medicine. It began around 10,000 years ago in several places at once: the Fertile Crescent, China, Mesoamerica, the Andes, New Guinea and Africa.',['Crops convert sunlight, water, CO₂ and nutrients into food through photosynthesis.','Farming systems range from home gardens and smallholdings to large estates and plantations.','Modern agriculture combines biology, chemistry, engineering, economics and now data science.']],
+ [0,'How plants grow','Plants need light, water, carbon dioxide, nutrients, the right temperature and healthy roots. If any one of these is missing, growth slows to the level of that limiting factor (Liebig\'s law of the minimum).',['Photosynthesis: 6CO₂ + 6H₂O + light → C₆H₁₂O₆ + 6O₂.','Roots absorb water and nutrients; leaves transpire water, which pulls more up from the roots.','Growth stages: germination, seedling, vegetative, flowering, fruiting, maturity.']],
+ [0,'Soil basics','Healthy soil is roughly 45% minerals, 25% water, 25% air and 5% organic matter, plus billions of living organisms. Texture (sand, silt, clay) controls drainage and nutrient holding.',['Sandy soils drain fast but hold few nutrients; clay holds water and nutrients but can waterlog.','Loam, a balanced mix, is ideal for most crops.','Organic matter is the single best improver for almost any soil.']],
+ [0,'Soil pH','pH measures acidity on a scale of 0 to 14. Most crops prefer 6.0 to 7.0, where nutrients are most available.',['Below about 5.5, aluminium and manganese can become toxic and phosphorus gets locked up.','Lime (calcium carbonate or dolomite) raises pH; sulphur and organic matter lower it.','Blueberries, tea and potatoes like acidic soil; most vegetables do not.']],
+ [0,'Water and irrigation basics','Crops need water mostly to replace what they lose through transpiration. Too little stresses plants; too much drowns roots and leaches nutrients.',['Water deeply and less often to encourage deep roots.','Early morning watering reduces evaporation and leaf disease.','Drip irrigation puts water at the roots and can save 30–60% of water compared with flooding.']],
+ [0,'Plant nutrients (N, P, K and more)','Plants need 17 essential elements. The big three are nitrogen (N) for leaves, phosphorus (P) for roots and flowers, and potassium (K) for overall health and fruit quality.',['Secondary nutrients: calcium, magnesium, sulphur.','Micronutrients: iron, zinc, manganese, copper, boron, molybdenum, chlorine, nickel.','A fertiliser labelled 15-15-15 contains 15% each of N, P₂O₅ and K₂O.']],
+ [0,'Seasons, climate and planting calendars','Each crop has a temperature and rainfall window. Sri Lanka has two main seasons: Maha (northeast monsoon, roughly October to March) and Yala (southwest monsoon, roughly April to September).',['Cool-season crops (cabbage, carrot, lettuce) prefer 15–20°C.','Warm-season crops (tomato, chilli, okra) prefer 20–30°C.','Highland areas such as Nuwara Eliya suit temperate vegetables.']],
+ [0,'Composting','Composting turns kitchen and garden waste into rich organic matter. Mix "greens" (nitrogen: food scraps, fresh clippings) with "browns" (carbon: dry leaves, cardboard), roughly 1 part green to 2–3 parts brown by volume.',['Keep it as moist as a wrung-out sponge and turn it for air.','A hot pile (55–65°C) kills weed seeds and pathogens.','Avoid meat, dairy and oily food in simple home bins.']],
+ [1,'Crop rotation and intercropping','Rotating crop families breaks pest and disease cycles and balances nutrient use. Intercropping grows compatible crops together for better use of space and light.',['Typical rotation: legumes → leafy crops → fruiting crops → roots.','Legumes fix atmospheric nitrogen with the help of Rhizobium bacteria.','The "three sisters" of Mesoamerica: maize, beans and squash grown together.']],
+ [1,'Integrated pest management (IPM)','IPM combines prevention, monitoring and the least harmful effective controls, using pesticides only when thresholds are crossed.',['Prevention: resistant varieties, clean seed, rotation, healthy soil.','Monitoring: scouting, sticky traps, pheromone traps.','Controls: biological (predators, parasitoids), mechanical, then targeted chemical if needed.']],
+ [1,'Plant diseases','Plant diseases are caused by fungi, bacteria, viruses, nematodes and oomycetes. The disease triangle says a disease needs a susceptible host, a pathogen and a favourable environment.',['Long leaf wetness and high humidity favour most fungal diseases.','Remove infected material and improve airflow.','Weather-based disease models help time preventive sprays.']],
+ [1,'Organic farming','Organic systems avoid synthetic fertilisers and pesticides, relying on compost, manures, rotations, cover crops and biological control.',['Certification requires documented practices and a conversion period.','Yields can be lower, but prices and soil health often benefit.','Good records and traceability are essential.']],
+ [1,'Post-harvest handling','Up to a third of food is lost or wasted. Correct harvest timing, cooling, packaging and storage dramatically reduce losses.',['Harvest in the cool of the morning.','Remove field heat quickly (pre-cooling).','Store ethylene-producing fruits (banana, apple) away from sensitive crops.']],
+ [1,'Hydroponics','Hydroponics grows plants in nutrient solution instead of soil. It can produce more per square metre and use far less water than field growing.',['Main systems: NFT, deep water culture, drip/media beds, aeroponics, Kratky (passive).','Monitor EC (nutrient strength) and pH (usually 5.5–6.5).','Leafy greens and herbs are the easiest starting crops.']],
+ [1,'Greenhouse climate management','A greenhouse controls temperature, humidity, light and CO₂. In the tropics the main challenge is heat; in temperate zones it is cold and low light.',['Vapour pressure deficit (VPD) links temperature and humidity to plant transpiration.','Shade nets, ventilation and fogging cool tropical greenhouses.','Insect nets keep pests out and reduce spraying.']],
+ [1,'Farm economics','Gross margin = revenue − variable costs. Know your cost of production per kilogram before deciding what and how much to grow.',['Fixed costs: land, buildings, machinery depreciation.','Variable costs: seed, fertiliser, labour, fuel, water.','Break-even price = total cost ÷ expected yield.']],
+ [2,'Precision agriculture','Precision agriculture manages variability within fields: applying the right input, at the right rate, in the right place and at the right time.',['Data sources: GNSS, yield monitors, soil sensors, drone and satellite imagery.','Variable-rate application uses prescription maps.','Benefits include lower input costs, higher yields and less environmental impact.']],
+ [2,'IoT in agriculture','Internet of Things devices measure field conditions and control equipment remotely. A typical system has sensors, a low-power network, a gateway, cloud storage and a dashboard.',['LoRaWAN offers kilometres of range on small batteries.','Edge devices can act locally, such as opening a valve when soil is dry.','Good sensor placement and calibration matter more than the number of sensors.']],
+ [2,'Remote sensing and vegetation indices','Healthy leaves reflect strongly in near-infrared and absorb red light. NDVI = (NIR − Red) ÷ (NIR + Red) ranges from −1 to 1; dense healthy crops are usually above 0.6.',['NDRE uses the red-edge band and is more sensitive late in the season.','Sentinel-2 satellites provide free 10 m imagery about every 5 days.','Drones give centimetre resolution on demand.']],
+ [2,'Drones in agriculture','Agricultural drones map, monitor, spray and seed. Spraying drones apply low volumes precisely and avoid soil compaction and crop damage.',['Spray quality depends on height, speed, nozzle size and wind; avoid spraying in strong or gusty wind.','RTK positioning gives centimetre accuracy for repeatable flights.','Operators must follow national civil aviation and pesticide rules.']],
+ [2,'LiDAR and 3D mapping','LiDAR measures distance with laser pulses, producing dense 3D point clouds. Because some pulses reach the ground through gaps in the canopy, LiDAR can map terrain under crops and trees.',['Digital terrain models (DTM) show bare ground; digital surface models (DSM) include plants.','Canopy height = DSM − DTM.','Used for drainage design, land levelling, tree inventories and erosion control.']],
+ [2,'Evapotranspiration and irrigation scheduling','Reference evapotranspiration (ET₀) is the water used by a reference grass under given weather. Crop water use ETc = Kc × ET₀, where the crop coefficient Kc changes with growth stage.',['Typical Kc: about 0.4 for young crops, 1.0–1.2 at full canopy, lower at maturity.','Irrigation need ≈ ETc − effective rainfall.','1 mm of water over 1 m² equals 1 litre.']],
+ [2,'AI and machine learning on the farm','Machine learning finds patterns in data: classifying diseases in photos, predicting yields, detecting weeds and forecasting prices.',['Models are only as good as their training data; local data matters.','Computer vision models can run on phones and drones (edge AI).','Always validate predictions against field observations.']],
+ [2,'Climate-smart agriculture','Climate-smart agriculture aims to raise productivity, build resilience to climate change and reduce emissions.',['Practices: drought-tolerant varieties, water harvesting, agroforestry, cover crops, reduced tillage.','Soil organic carbon improves water holding and stores carbon.','Diversified crops spread risk.']]
+];
+const GLOSSARY=[
+ ['Agroforestry','Growing trees together with crops or livestock on the same land.'],['Aquaponics','A system combining fish farming and hydroponics; fish waste feeds the plants.'],['Biochar','Charcoal made from biomass, added to soil to improve structure and hold nutrients.'],['Bolting','Premature flowering of a crop, often triggered by heat or long days, making leaves bitter.'],
+ ['Canopy','The upper layer of leaves of a crop or orchard.'],['Chill hours','Hours below about 7°C that some fruit trees need in winter to flower properly.'],['Companion planting','Growing plants together that benefit each other, for example by repelling pests.'],['Cover crop','A crop grown to protect and improve soil rather than to harvest.'],
+ ['Crop coefficient (Kc)','A factor that converts reference evapotranspiration into a specific crop\'s water use.'],['Damping off','A fungal disease that kills seedlings at soil level.'],['Drip irrigation','Delivering water slowly through emitters directly to plant roots.'],['DTM / DSM','Digital terrain model (bare ground) and digital surface model (including plants and buildings).'],
+ ['EC (electrical conductivity)','A measure of dissolved salts or nutrients in water or soil.'],['ET₀','Reference evapotranspiration: water lost from a standard grass surface, in mm per day.'],['Fertigation','Applying fertiliser through the irrigation system.'],['Field capacity','The amount of water soil holds after excess has drained away.'],
+ ['GNSS / RTK','Satellite positioning; RTK corrections give centimetre-level accuracy.'],['Germination rate','The percentage of seeds that sprout under good conditions.'],['Hardening off','Gradually exposing seedlings to outdoor conditions before transplanting.'],['Humus','Stable, dark organic matter in soil formed by decomposition.'],
+ ['Hydroponics','Growing plants in nutrient solution without soil.'],['IPM','Integrated pest management: combining prevention, monitoring and targeted control.'],['Kratky method','A passive hydroponic method needing no pumps or electricity.'],['Leaching','Loss of nutrients washed below the root zone by water.'],
+ ['LiDAR','Light detection and ranging: laser scanning that produces 3D point clouds.'],['LoRaWAN','A long-range, low-power wireless network protocol widely used for farm sensors.'],['Maha season','Sri Lanka\'s main cultivation season with the northeast monsoon (about October to March).'],['Microgreens','Young edible seedlings harvested 7–21 days after sowing.'],
+ ['Mulch','A layer of material on the soil surface that keeps moisture in and weeds down.'],['NDVI','Normalised difference vegetation index, a measure of green vegetation health from imagery.'],['NDRE','Normalised difference red-edge index, useful for mid-to-late season crop health.'],['Nitrogen fixation','Conversion of air nitrogen into plant-usable forms by bacteria in legume root nodules.'],
+ ['NPK','Nitrogen, phosphorus and potassium, the three main plant nutrients.'],['Orthomosaic','A distortion-corrected, stitched aerial image map.'],['Perch','A Sri Lankan land unit; 160 perches = 1 acre, about 25.3 m² each.'],['pH','A measure of acidity or alkalinity on a 0–14 scale.'],
+ ['Photoperiod','Day length, which controls flowering in many plants.'],['Pollination','Transfer of pollen to fertilise flowers, often by insects or wind.'],['Precision agriculture','Managing variation within fields with data and technology.'],['Rhizome','An underground stem, as in ginger and turmeric.'],
+ ['Rootstock','The root part of a grafted plant, chosen for vigour or disease resistance.'],['Salinity','Excess salt in soil or water, harmful to most crops.'],['Seed rate','The amount of seed sown per unit area.'],['Soil moisture tension','How tightly soil holds water; plants struggle as it rises.'],
+ ['Transpiration','Water vapour loss from leaves, which drives water uptake.'],['Variable-rate application (VRA)','Applying different input rates in different parts of a field.'],['Vermicompost','Compost made by earthworms.'],['VPD','Vapour pressure deficit, linking temperature and humidity to plant water loss.'],
+ ['Water-use efficiency','Crop output per unit of water used.'],['Yala season','Sri Lanka\'s secondary cultivation season with the southwest monsoon (about April to September).'],['Yield gap','The difference between actual yields and the achievable potential.'],['Zone management','Dividing a field into areas managed differently based on soil or yield data.']
+];
+
+/* ================= HOME FARMING GUIDES ================= */
+// [title, difficulty 1-3, space, time to first harvest, cost, intro, materials[], steps[]]
+const GUIDES=[
+ ['Balcony container garden',1,'1–4 m² balcony','4–10 weeks','Low','Grow vegetables and herbs in pots on any sunny balcony.',['Pots or grow bags (at least 20–30 litres for fruiting crops)','Potting mix (soil, compost and coco peat, about 1:1:1)','Seeds or seedlings','Watering can','Saucers or drip trays'],['Check sunlight: most vegetables need at least 5–6 hours of direct sun.','Choose crops for your light: herbs and leafy greens for partial sun, tomatoes and chillies for full sun.','Fill pots with mix, leaving 3 cm at the top for watering.','Sow seeds at a depth of about twice their size, or transplant seedlings in the evening.','Water when the top 2–3 cm of mix feels dry; pots dry faster than ground beds.','Feed every 2–3 weeks with liquid compost tea or a balanced fertiliser.','Harvest leaves from the outside in, and pick fruit often to keep plants producing.']],
+ ['Windowsill herb garden',1,'A sunny window','3–6 weeks','Very low','Fresh basil, mint, coriander and spring onions on your kitchen window.',['Small pots with drainage holes','Potting mix','Herb seeds or cuttings','Spray bottle'],['Choose your brightest window.','Plant one herb per pot; mint always alone.','Root mint and basil cuttings in water, then pot them.','Regrow spring onions from the white root ends in water.','Pinch off flower buds to keep herbs leafy.']],
+ ['Microgreens in 10 days',1,'A tray on a shelf','7–14 days','Very low','The fastest crop you can grow: nutrient-dense seedlings in under two weeks.',['Shallow tray with drainage','Coco peat or potting mix','Seeds: mustard, radish, mung bean, sunflower, amaranth','Spray bottle'],['Soak large seeds (sunflower, pea) for 8–12 hours.','Spread a 2–3 cm layer of moist mix and sow seeds thickly.','Cover with another tray for 2–3 days to keep them dark and moist.','Uncover and give light (window or LED).','Mist daily; water from below to avoid mould.','Harvest with scissors when the first true leaves appear.']],
+ ['Grow-bag vegetable garden',1,'Any sunny paved area','6–12 weeks','Low','Grow bags turn rooftops, driveways and courtyards into gardens.',['UV-stabilised grow bags (30–50 litres)','Potting mix with compost','Bamboo stakes for tomatoes, beans and cucumbers'],['Place bags where they get full sun.','Fill with mix and water well before planting.','Plant one tomato, two chillies or three bush beans per 30-litre bag.','Stake climbing and tall plants at planting time.','Mulch the surface with dry leaves to save water.','Rotate crop families between seasons.']],
+ ['Rooftop garden',2,'Flat roof','2–3 months','Medium','Turn an unused roof into a productive, cooling garden.',['Structural check by an engineer','Waterproofing membrane and root barrier','Raised beds or large containers','Lightweight mix (coco peat-based)','Drip irrigation kit','Shade net for very hot roofs'],['Have an engineer confirm the roof can carry the weight of wet soil.','Waterproof the roof and protect drains from blocking.','Use lightweight growing mixes and containers.','Install drip irrigation on a timer; roofs dry out fast.','Use shade net over sensitive crops in hot months.','Add windbreaks for tall plants.']],
+ ['Raised bed garden',2,'Garden or yard','6–10 weeks','Medium','Raised beds warm faster, drain better and are easier on your back.',['Untreated timber, bricks or blocks','Garden soil, compost and sand','Cardboard (weed barrier)'],['Build a bed 1–1.2 m wide so you can reach the centre from both sides.','Lay cardboard at the bottom to smother weeds.','Fill with a mix of topsoil and compost.','Plant in a grid rather than rows to fit more plants.','Mulch and add compost every season.']],
+ ['Kratky hydroponics (no pump)',2,'Indoors or balcony','4–6 weeks','Low','Grow lettuce and herbs in water with no electricity.',['Opaque container with lid','Net pots','Growing medium (clay pebbles or coco)','Hydroponic nutrient (A+B)','pH test kit'],['Cut holes in the lid to fit the net pots.','Fill the container with water and add nutrient at the label rate.','Adjust pH to about 5.5–6.5.','Place seedlings in net pots so roots just touch the solution.','Do not top up: as the level drops, roots get an air gap they need.','Harvest lettuce in about 4–6 weeks.']],
+ ['Vertical wall garden',2,'A sunny wall','6–8 weeks','Medium','Grow upwards when floor space is scarce.',['Wall planters, pocket bags or recycled bottles','Lightweight potting mix','Drip line or watering can'],['Choose a wall that gets at least 4 hours of sun.','Fix planters securely to handle wet weight.','Put thirsty plants at the bottom and drought-tolerant herbs at the top.','Water from the top so it trickles down.','Grow lettuce, herbs, strawberries and kangkung.']],
+ ['Home composting & vermicompost',1,'A corner of the yard or balcony','6–12 weeks','Very low','Turn kitchen waste into free fertiliser.',['Bin with lid and air holes','Dry leaves or shredded cardboard','Kitchen scraps','Compost worms (red wigglers) for vermicompost'],['Add a layer of dry browns at the bottom.','Add greens (vegetable scraps, tea leaves) and cover each time with browns.','Keep it moist, not wet, and turn every week.','For vermicompost, add worms to a shallow bin with bedding.','Harvest dark, crumbly compost in 2–3 months.']],
+ ['Oyster mushroom growing',2,'A dark, humid corner','4–6 weeks','Low','Grow mushrooms indoors on straw or sawdust, no garden needed.',['Oyster mushroom spawn from a trusted supplier','Straw or sawdust','Large pot for pasteurisation','Plastic bags','Spray bottle'],['Chop straw and pasteurise it in hot water (about 65–80°C) for one hour.','Drain and cool until just damp.','Layer straw and spawn in bags; tie and poke small holes.','Keep in a dark place at about 20–28°C for 2–3 weeks while white mycelium spreads.','Move to indirect light and mist 2–3 times a day.','Harvest clusters when the caps flatten.']],
+ ['Seed starting like a pro',1,'A table near a window','1–3 weeks to seedlings','Very low','Raise strong seedlings for transplanting.',['Seed trays or paper cups','Seed-raising mix (fine and sterile)','Labels','Spray bottle'],['Fill trays with moist seed-raising mix.','Sow 1–2 seeds per cell; label everything.','Keep warm and moist until germination.','Give bright light immediately after sprouting to prevent leggy seedlings.','Harden off outdoors for a week before transplanting.']],
+ ['DIY smart irrigation with ESP32',3,'Any garden','A weekend build','Medium','Build your own IoT system that waters plants when the soil is dry.',['ESP32 board','Capacitive soil moisture sensor','Relay module or MOSFET','Small 12 V pump or solenoid valve','12 V power supply','Tubing and drippers'],['Wire the sensor to an analog pin and the relay to a digital pin.','Read moisture values in dry and wet soil to calibrate.','Program: if moisture is below your threshold, run the pump for a few seconds.','Add a cooldown so it cannot over-water.','Optional: send readings over Wi-Fi to a phone dashboard (MQTT).','Waterproof electronics and keep mains power well away from water.']],
+ ['Small aquaponics system',3,'Balcony or yard','2–3 months','Medium–High','Raise fish and vegetables together in one loop.',['Fish tank (100+ litres)','Grow bed with clay pebbles','Water pump and timer','Air pump','Hardy fish such as tilapia','Water test kit'],['Set up the tank below the grow bed.','Pump water up to the grow bed; let it drain back to the tank.','Cycle the system for 3–4 weeks so beneficial bacteria establish.','Add a few fish first and test ammonia and nitrite often.','Plant leafy greens and herbs in the grow bed.','Feed fish lightly; their waste becomes plant food.']]
+];
+
+/* ================= CAREERS ================= */
+const ROLES=[
+ ['Farm technician',0,'Operates and maintains equipment, irrigation and sensors in the field.',['Equipment care','Basic electrics','Record keeping']],
+ ['Greenhouse technician',0,'Runs day-to-day greenhouse operations, climate control and crop care.',['Plant care','Hydroponics','Climate controls']],
+ ['IoT field installer',0,'Installs and maintains sensors, gateways and controllers on farms.',['Wiring','Networking basics','Troubleshooting']],
+ ['Drone pilot (agriculture)',1,'Plans and flies spraying, seeding and mapping missions safely and legally.',['Flight planning','Aviation regulations','Pesticide safety']],
+ ['GIS analyst',1,'Builds farm maps, analyses spatial data and prepares prescription maps.',['QGIS/ArcGIS','Remote sensing','Spatial statistics']],
+ ['Agronomist',1,'Advises on crops, soils, nutrition and pest management.',['Crop science','Soil science','IPM']],
+ ['Soil scientist',1,'Studies soil properties and designs fertility and conservation programmes.',['Soil chemistry','Lab analysis','Field sampling']],
+ ['Agri data analyst',1,'Turns farm, sensor and market data into reports and insights.',['SQL','Python/R','Data visualisation']],
+ ['Precision agriculture specialist',2,'Designs and runs variable-rate and data-driven farming programmes.',['GNSS/RTK','VRA','Yield data']],
+ ['Remote sensing scientist',2,'Processes satellite, drone and LiDAR data for crop monitoring.',['Image processing','Vegetation indices','Point clouds']],
+ ['Agri software engineer',2,'Builds farm management systems, apps and integrations.',['Web/mobile development','APIs','Databases']],
+ ['Machine learning engineer (crop vision)',2,'Trains models for disease detection, counting and yield prediction.',['Deep learning','Computer vision','MLOps']],
+ ['Controlled-environment agriculture engineer',2,'Designs greenhouses, vertical farms and hydroponic systems.',['HVAC','Lighting','Automation']],
+ ['Agricultural economist / market analyst',2,'Analyses prices, demand and farm profitability.',['Economics','Forecasting','Trade data']],
+ ['Farm operations manager',3,'Leads farm teams, budgets and production plans.',['Leadership','Planning','Finance']],
+ ['Head of agronomy',3,'Sets agronomic strategy across farms or clients.',['Crop systems','Team leadership','Research']],
+ ['Chief technology officer (agritech)',3,'Leads technology strategy, platforms and innovation.',['Architecture','Product strategy','Leadership']]
+];
+const ROLE_LEVELS=['Entry level','Professional','Specialist','Leadership'];
+
+/* ================= NUTRITION ================= */
+// meal templates at 2,000 kcal: [meal, [[item, grams, kcal per 100 g, crop link name]]]
+const MEALS={
+ lk:[['Breakfast',[['Red rice string hoppers or red rice',150,112,'Rice'],['Dhal curry (cooked lentils)',100,116,'Lentil'],['Pol sambol (fresh coconut)',20,354,'Coconut'],['Banana',100,89,'Banana']]],
+     ['Lunch',[['Red rice, cooked',200,112,'Rice'],['Fish or chicken curry (or soya)',100,160,'Soybean'],['Gotu kola mallum',60,40,'Gotu kola'],['Beans or long bean curry',100,60,'Long bean (Yardlong bean)'],['Pumpkin curry',100,60,'Pumpkin']]],
+     ['Snack',[['Papaya',150,43,'Papaya'],['Roasted peanuts',20,567,'Peanut (Groundnut)']]],
+     ['Dinner',[['Kurakkan roti or wholemeal roti',100,250,'Finger millet (Kurakkan)'],['Egg or chickpea curry',100,150,'Chickpea'],['Kangkung or spinach stir-fry',100,45,'Water spinach (Kangkung)'],['Tomato and cucumber salad',100,17,'Tomato']]]],
+ intl:[['Breakfast',[['Oats, cooked',220,71,'Oats'],['Milk or soy drink',200,50,'Soybean'],['Berries or apple',120,52,'Apple'],['Walnuts',15,654,'Walnut']]],
+     ['Lunch',[['Whole-grain wrap or bread',80,250,'Wheat'],['Bean and lentil salad',150,120,'Kidney bean'],['Leafy greens and tomato',120,20,'Lettuce'],['Olive oil dressing',10,884,'Olive']]],
+     ['Snack',[['Orange',150,47,'Orange'],['Yoghurt or hummus',100,130,'Chickpea']]],
+     ['Dinner',[['Potatoes or sweet potato, baked',200,90,'Sweet potato'],['Fish, chicken, tofu or beans',130,150,'Soybean'],['Broccoli and carrots',200,35,'Broccoli'],['Quinoa or brown rice',100,120,'Quinoa']]]]
+};
+// rough plants per person for one season of fresh eating: [crop name, plants, note]
+const PER_PERSON=[
+ ['Tomato',3,'staked plants'],['Chilli pepper',2,''],['Eggplant (Brinjal)',2,''],['Okra (Ladies\' fingers)',4,''],['Green bean',8,'bush plants, sow every 3–4 weeks'],['Long bean (Yardlong bean)',4,'on a trellis'],
+ ['Cucumber',2,'on a trellis'],['Pumpkin',1,'needs space'],['Spinach',8,'cut-and-come-again'],['Lettuce',8,'sow small batches often'],['Water spinach (Kangkung)',10,'regrows after cutting'],
+ ['Kale',3,''],['Moringa (Drumstick tree)',1,'one tree feeds a family'],['Carrot',40,'roots'],['Sweet potato',6,'slips; leaves are edible too'],['Potato',10,'seed potatoes'],
+ ['Spring onion (Scallion)',15,''],['Basil',2,''],['Papaya',1,'per household'],['Banana',1,'per household'],['Lime',1,'per household, a pot works']
+];
+
+</script>
+<script>
+/* ================= SETTINGS: edit these ================= */
+const SITE={
+  brand:'Green Pulse',
+  email:'webbinaryresources@gmail.com',
+  whatsapp:'94721516888',            // international format, no + or spaces
+  phone:'+94 72 1516 888'
+};
+
+/* ================= HELPERS ================= */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)};
+const wa=t=>{const n=SITE.whatsapp.replace(/\D/g,'');return (SITE.whatsapp.includes('X')||!n?'https://wa.me/?text=':`https://wa.me/${n}?text=`)+encodeURIComponent(t)};
+const fmt=(n,d=0)=>Number(n).toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:d});
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+async function getJSON(url,ms=15000){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(t)}}
+const dlg=$('#dlg');
+function modal(html){$('#dBody').innerHTML=html;if(!dlg.open)dlg.showModal();dlg.querySelector('.md').scrollTop=0}
+dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-x]'))dlg.close()});
+
+const CAT={V:['Vegetables','#E07A2F'],L:['Leafy greens','#2F9E55'],R:['Roots & tubers','#9C6B3E'],F:['Fruits','#D64545'],G:['Cereals & grains','#D4A017'],P:['Legumes & pulses','#7A5BB5'],H:['Herbs & spices','#1F8A70'],N:['Nuts & oilseeds','#8B5E34'],B:['Beverage crops','#5B3A29'],I:['Fibre & industrial','#4A6FA5']};
+const ZONE={T:'Tropical',S:'Subtropical & Mediterranean',C:'Temperate',A:'Arid & semi-arid',H:'Highland & cool'};
+const HOME={P:'Pots & containers',B:'Garden beds',T:'Trees & large perennials',F:'Field / farm scale'};
+const WATER={L:'Low',M:'Moderate',H:'High'};
+const C=CROPS.map((r,i)=>({i,name:r[0],sci:r[1],cat:r[2],zones:r[3],origin:r[4],tmin:r[5],tmax:r[6],water:r[7],days:r[8],home:r[9],nut:r[10],key:r[11],fact:r[12],wiki:r[13]||r[0].replace(/\s*\(.*\)/,'')}));
+const cropByName=n=>C.find(c=>c.name===n);
+const perennial=c=>c.home==='T'||/year/i.test(c.days)||'BI'.includes(c.cat)&&!/days/.test(c.days);
+
+/* ================= BRAND, STATS, STRIP ================= */
+document.title=SITE.brand+' — Smart agriculture, IoT, drones and agri-intelligence';
+$('#brandName').textContent=SITE.brand.toUpperCase();$('#brandFoot').textContent=SITE.brand;
+$('#yr').textContent=new Date().getFullYear();
+$('#stats').innerHTML=[[SERVICES.length,'agritech services'],[C.length,'crops profiled'],[LESSONS.length+GLOSSARY.length,'lessons & terms'],[GUIDES.length,'home-farm guides']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('');
+$('#strip').innerHTML=['IoT SENSOR NETWORKS','SPRAYING DRONES','LIDAR MAPPING','MULTISPECTRAL NDVI','SMART GREENHOUSES','HYDROPONICS','SMART IRRIGATION','FARM SOFTWARE','YIELD AI','MARKET INTELLIGENCE','COLD CHAIN','LIVESTOCK TECH'].map(s=>`<span>${s}</span>`).join('');
+$('#mailTxt').textContent=SITE.email;$('#mailTxt').href='mailto:'+SITE.email;$('#phoneTxt').textContent=SITE.phone;
+$('#burger').onclick=()=>{const o=$('#menu').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)};
+$$('#menu a').forEach(a=>a.onclick=()=>$('#menu').classList.remove('open'));
+
+/* ================= HERO: LiDAR + NDVI scan ================= */
+(function(){
+  const cv=$('#scan'),x=cv.getContext('2d'),NX=72,NZ=44,P=[];let W=0,H=0,vis=true,t0=performance.now();
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for(let i=0;i<NX;i++)for(let j=0;j<NZ;j++){
+    const h=Math.sin(i*.16)*.55+Math.cos(j*.21+i*.05)*.45+Math.sin((i+j)*.08)*.8+Math.sin(i*.5+j*.7)*.06;
+    let v=.62+.28*Math.sin(i*.11+1.2)*Math.cos(j*.13)+(j%3===0?-.05:.04);
+    const d=Math.hypot(i-48,j-14);if(d<9)v-=.5*(1-d/9);
+    const d2=Math.hypot(i-20,j-32);if(d2<6)v-=.3*(1-d2/6);
+    P.push({i,j,h,v:clamp(v,0,1)});
+  }
+  const stops=[[0,[192,57,43]],[.35,[233,196,106]],[.65,[123,201,111]],[1,[30,123,58]]];
+  const col=v=>{for(let k=1;k<stops.length;k++)if(v<=stops[k][0]){const a=stops[k-1],b=stops[k],t=(v-a[0])/(b[0]-a[0]);return a[1].map((c,n)=>Math.round(c+(b[1][n]-c)*t))}return stops[3][1]};
+  P.forEach(p=>p.c=col(p.v));
+  function size(){const d=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0)}
+  function frame(now){
+    if(!vis){requestAnimationFrame(frame);return}
+    const T=reduce?0.6:((now-t0)/9000)%1.15,ang=-.5+(reduce?0:Math.sin(now/9000)*.12);
+    x.clearRect(0,0,W,H);
+    const s=W/NX*.84,cx=W/2,cy=H*.5,ca=Math.cos(ang),sa=Math.sin(ang),scanI=T*NX;
+    const pts=P.map(p=>{const X=(p.i-NX/2)*s,Z=(p.j-NZ/2)*s,rx=X*ca-Z*sa,rz=X*sa+Z*ca,k=1/(1+rz*.0016);return{p,sx:cx+rx*k,sy:cy+rz*.42*k-p.h*s*2.2*k,z:rz,k}}).sort((a,b)=>a.z-b.z);
+    for(const q of pts){
+      const scanned=q.p.i<scanI,near=Math.abs(q.p.i-scanI)<1.2;
+      if(near){x.fillStyle='rgba(225,255,210,.95)'}
+      else if(scanned){const c=q.p.c;x.fillStyle=`rgb(${c[0]},${c[1]},${c[2]})`}
+      else x.fillStyle='rgba(120,190,160,.28)';
+      const r=(near?2.4:1.8)*q.k;x.fillRect(q.sx-r/2,q.sy-r/2,r,r);
+    }
+    if(T<1){
+      const li=Math.min(NX-1,Math.floor(scanI)),dj=NZ/2+Math.sin(now/700)*NZ*.3,X=(li-NX/2)*s,Z=(dj-NZ/2)*s,rx=X*ca-Z*sa,rz=X*sa+Z*ca,k=1/(1+rz*.0016);
+      const dx=cx+rx*k,dy=cy+rz*.42*k-s*14*k;
+      x.strokeStyle='rgba(168,224,99,.35)';x.lineWidth=1;
+      for(let j=0;j<NZ;j+=4){const q=pts.find(o=>o.p.i===li&&o.p.j===j);if(q){x.beginPath();x.moveTo(dx,dy);x.lineTo(q.sx,q.sy);x.stroke()}}
+      x.fillStyle='#E9F5EC';x.strokeStyle='#0B2E22';x.lineWidth=1.5;
+      [[-11,-5],[11,-5],[-11,5],[11,5]].forEach(([ox,oy])=>{x.beginPath();x.ellipse(dx+ox,dy+oy*.5,6,2.2,0,0,7);x.fill();x.stroke()});
+      x.fillStyle='#0B2E22';x.fillRect(dx-6,dy-3,12,6);x.fillStyle='#A8E063';x.fillRect(dx-2,dy-1,4,2);
+    }
+    requestAnimationFrame(frame);
+  }
+  new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(cv);
+  addEventListener('resize',size);size();requestAnimationFrame(frame);
+})();
+
+/* ================= SERVICES ================= */
+let sGroup='all';
+$('#sTabs').innerHTML=`<button class="chip" data-g="all" aria-pressed="true">All (${SERVICES.length})</button>`+SVC_GROUPS.map(g=>`<button class="chip" data-g="${g[0]}" aria-pressed="false">${g[1]}</button>`).join('');
+function renderServices(){
+  const g=SVC_GROUPS.find(x=>x[0]===sGroup);$('#sIntro').textContent=g?g[2]:'Twelve practice areas covering the full journey from soil to market. Choose an area to filter.';
+  $('#sGrid').innerHTML=SERVICES.filter(s=>sGroup==='all'||s[0]===sGroup).map(s=>{const gi=SERVICES.indexOf(s);return `<article class="card svc" id="svc-${gi}"><span class="grp">${SVC_GROUPS.find(x=>x[0]===s[0])[1]}</span><h3>${s[1]}</h3><p>${s[2]}</p><ul>${s[3].map(d=>`<li>${d}</li>`).join('')}</ul><div class="tags">${s[4].map(t=>`<span class="tag">${t}</span>`).join('')}</div><button class="btn o sm" data-req="${gi}">Request this service</button></article>`}).join('');
+}
+$('#sTabs').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;sGroup=b.dataset.g;$$('#sTabs .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));renderServices()};
+renderServices();
+
+/* ================= LOCATION + WEATHER ================= */
+// Built-in places: search works instantly, even when the online place search is unavailable.
+const PLACES=[['Colombo',6.9271,79.8612],['Gampaha',7.0917,79.9997],['Negombo',7.2008,79.8737],['Kalutara',6.5854,79.9607],['Kandy',7.2906,80.6337],['Peradeniya',7.2696,80.594],['Matale',7.4675,80.6234],['Dambulla',7.8742,80.6511],['Nuwara Eliya',6.9497,80.7891],['Hatton',6.8916,80.5955],['Galle',6.0535,80.221],['Matara',5.9549,80.555],['Hambantota',6.1241,81.1185],['Embilipitiya',6.3439,80.849],['Jaffna',9.6615,80.0255],['Kilinochchi',9.3803,80.377],['Mannar',8.981,79.9044],['Vavuniya',8.7514,80.4971],['Mullaitivu',9.2671,80.8142],['Batticaloa',7.731,81.6747],['Ampara',7.2975,81.682],['Trincomalee',8.5874,81.2152],['Kurunegala',7.4818,80.3609],['Puttalam',8.0362,79.8283],['Anuradhapura',8.3114,80.4037],['Polonnaruwa',7.9403,81.0188],['Badulla',6.9934,81.055],['Bandarawela',6.8259,80.9982],['Welimada',6.9064,80.9133],['Monaragala',6.8728,81.3507],['Ratnapura',6.6828,80.3992],['Kegalle',7.2513,80.3464]].map(p=>[p[0]+', Sri Lanka',p[1],p[2]]).concat([
+ ['New Delhi, India',28.6139,77.209],['Mumbai, India',19.076,72.8777],['Chennai, India',13.0827,80.2707],['Bengaluru, India',12.9716,77.5946],['Dhaka, Bangladesh',23.8103,90.4125],['Kathmandu, Nepal',27.7172,85.324],['Karachi, Pakistan',24.8607,67.0011],['Malé, Maldives',4.1755,73.5093],['Bangkok, Thailand',13.7563,100.5018],['Singapore',1.3521,103.8198],['Kuala Lumpur, Malaysia',3.139,101.6869],['Jakarta, Indonesia',-6.2088,106.8456],['Manila, Philippines',14.5995,120.9842],['Hanoi, Vietnam',21.0278,105.8342],['Beijing, China',39.9042,116.4074],['Shanghai, China',31.2304,121.4737],['Tokyo, Japan',35.6762,139.6503],['Seoul, South Korea',37.5665,126.978],['Sydney, Australia',-33.8688,151.2093],['Melbourne, Australia',-37.8136,144.9631],['Auckland, New Zealand',-36.8485,174.7633],['Dubai, UAE',25.2048,55.2708],['Riyadh, Saudi Arabia',24.7136,46.6753],['Doha, Qatar',25.2854,51.531],['Tehran, Iran',35.6892,51.389],['Istanbul, Türkiye',41.0082,28.9784],['Cairo, Egypt',30.0444,31.2357],['Nairobi, Kenya',-1.2921,36.8219],['Lagos, Nigeria',6.5244,3.3792],['Addis Ababa, Ethiopia',9.03,38.74],['Johannesburg, South Africa',-26.2041,28.0473],['London, United Kingdom',51.5074,-0.1278],['Paris, France',48.8566,2.3522],['Berlin, Germany',52.52,13.405],['Rome, Italy',41.9028,12.4964],['Madrid, Spain',40.4168,-3.7038],['Amsterdam, Netherlands',52.3676,4.9041],['Moscow, Russia',55.7558,37.6173],['New York, USA',40.7128,-74.006],['Los Angeles, USA',34.0522,-118.2437],['Toronto, Canada',43.6532,-79.3832],['Mexico City, Mexico',19.4326,-99.1332],['São Paulo, Brazil',-23.5505,-46.6333],['Buenos Aires, Argentina',-34.6037,-58.3816],['Lima, Peru',-12.0464,-77.0428]]);
+const NETHELP='<p class="muted" style="margin-top:8px;font-size:13.5px">This needs an internet connection to the free weather service. <b>App and chat file previews block live data</b>: open this page in Chrome, Edge or Safari (or from your website) and it will work.</p>';
+let LOC=store.get('hl-loc',null),WX=null,ARCH=null;
+const WMO={0:['☀️','Clear sky'],1:['🌤️','Mainly clear'],2:['⛅','Partly cloudy'],3:['☁️','Overcast'],45:['🌫️','Fog'],48:['🌫️','Rime fog'],51:['🌦️','Light drizzle'],53:['🌦️','Drizzle'],55:['🌧️','Heavy drizzle'],56:['🌧️','Freezing drizzle'],57:['🌧️','Freezing drizzle'],61:['🌦️','Light rain'],63:['🌧️','Rain'],65:['🌧️','Heavy rain'],66:['🌧️','Freezing rain'],67:['🌧️','Freezing rain'],71:['🌨️','Light snow'],73:['🌨️','Snow'],75:['❄️','Heavy snow'],77:['🌨️','Snow grains'],80:['🌦️','Rain showers'],81:['🌧️','Heavy showers'],82:['⛈️','Violent showers'],85:['🌨️','Snow showers'],86:['❄️','Heavy snow showers'],95:['⛈️','Thunderstorm'],96:['⛈️','Thunderstorm with hail'],99:['⛈️','Severe thunderstorm with hail']};
+const wmo=c=>WMO[c]||['🌡️','—'];
+const DIRS=['N','NE','E','SE','S','SW','W','NW'];
+const dirTxt=d=>DIRS[Math.round(((d%360)/45))%8];
+const dayName=s=>new Date(s+'T12:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric'});
+
+function setLoc(l){LOC=l;store.set('hl-loc',l);$('#placeName').textContent='📍 '+l.name;loadWeather();loadAdvisor()}
+function useGeo(){
+  if(!navigator.geolocation||!window.isSecureContext&&location.protocol!=='file:'){toast('Location is not available here. Type your town in the search box instead.');$('#city').focus();return}
+  toast('Finding your location…');
+  navigator.geolocation.getCurrentPosition(async p=>{
+    const lat=+p.coords.latitude.toFixed(4),lon=+p.coords.longitude.toFixed(4);let name=`${lat}, ${lon}`;
+    try{const r=await getJSON(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=en`,8000);name=[r.locality||r.city,r.principalSubdivision,r.countryName].filter(Boolean).join(', ')||name}catch(e){}
+    setLoc({lat,lon,name});document.getElementById('weather').scrollIntoView();
+  },err=>{toast(err&&err.code===1?'Location access is blocked here. Type your town in the search box instead.':'Could not get your location. Type your town in the search box instead.');$('#city').focus()},{enableHighAccuracy:false,timeout:12000,maximumAge:600000});
+}
+$('#geo').onclick=useGeo;$('#geo2').onclick=useGeo;
+$('#heroLoc').onclick=e=>{e.preventDefault();document.getElementById('weather').scrollIntoView();useGeo()};
+let ct,cityList=[];
+function showCities(L,msg){cityList=L;$('#cityRes').innerHTML=(L.length?L.map((p,i)=>`<button data-c="${i}">${esc(p.name)}${p.sub?`<span class="muted">, ${esc(p.sub)}</span>`:''}</button>`).join(''):'')+(msg?`<div style="padding:10px 14px;font-size:12.5px" class="muted">${msg}</div>`:'');$('#cityRes').hidden=!L.length&&!msg}
+$('#cityRes').onclick=ev=>{const b=ev.target.closest('[data-c]');if(!b)return;const p=cityList[+b.dataset.c];$('#cityRes').hidden=true;$('#city').value='';setLoc({lat:+(+p.lat).toFixed(4),lon:+(+p.lon).toFixed(4),name:p.sub?p.name+', '+p.sub:p.name})};
+$('#city').oninput=e=>{clearTimeout(ct);const q=e.target.value.trim();if(q.length<2){$('#cityRes').hidden=true;return}
+  const ll=q.match(/^\s*(-?\d+(?:\.\d+)?)\s*[, ]\s*(-?\d+(?:\.\d+)?)\s*$/);
+  if(ll&&Math.abs(+ll[1])<=90&&Math.abs(+ll[2])<=180){showCities([{name:`Coordinates ${(+ll[1]).toFixed(4)}, ${(+ll[2]).toFixed(4)}`,lat:+ll[1],lon:+ll[2]}]);return}
+  const ql=q.toLowerCase(),local=PLACES.filter(p=>p[0].toLowerCase().includes(ql)).sort((x,y)=>x[0].toLowerCase().indexOf(ql)-y[0].toLowerCase().indexOf(ql)).slice(0,6).map(p=>({name:p[0],lat:p[1],lon:p[2]}));
+  showCities(local,local.length?'':'Searching worldwide…');
+  ct=setTimeout(async()=>{try{const r=await getJSON(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=8&language=en&format=json`,8000);
+      const online=(r.results||[]).map(p=>({name:p.name,sub:[p.admin1,p.country].filter(Boolean).join(', '),lat:p.latitude,lon:p.longitude})).filter(o=>!local.some(l=>Math.abs(l.lat-o.lat)<.05&&Math.abs(l.lon-o.lon)<.05));
+      const all=local.concat(online).slice(0,9);showCities(all,all.length?'':'No places found. You can also type coordinates, e.g. 7.29, 80.63')}
+    catch(err){showCities(local,(local.length?'':'No match in the built-in list. ')+'Worldwide search is offline here: type coordinates (e.g. 7.29, 80.63) or open this page in a normal browser.')}},350)};
+document.addEventListener('click',e=>{if(!e.target.closest('.sw'))$('#cityRes').hidden=true});
+
+async function loadWeather(){
+  $('#wBody').innerHTML='<div class="card wempty"><span class="spin"></span> Loading live forecast…</div>';
+  const u=`https://api.open-meteo.com/v1/forecast?latitude=${LOC.lat}&longitude=${LOC.lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m&hourly=temperature_2m,relative_humidity_2m,precipitation_probability,wind_speed_10m,wind_gusts_10m,soil_moisture_0_to_1cm,soil_moisture_3_to_9cm,soil_temperature_0cm&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,et0_fao_evapotranspiration,uv_index_max,sunshine_duration&timezone=auto&forecast_days=14`;
+  try{WX=await getJSON(u);renderWeather()}catch(e){$('#wBody').innerHTML=`<div class="card wempty"><b style="color:var(--ink)">Live weather could not be loaded.</b>${NETHELP}<button class="btn o sm" style="margin-top:10px" onclick="loadWeather()">Retry</button></div>`}
+}
+function svgBars(vals,max,color,labels,h=150){const W=560,n=vals.length,bw=W/n;max=Math.max(max,1);
+  return `<svg viewBox="0 0 ${W} ${h+22}" role="img">${vals.map((v,i)=>{const bh=(v/max)*h;return `<rect x="${i*bw+3}" y="${h-bh}" width="${bw-6}" height="${Math.max(bh,v>0?1.5:0)}" rx="3" fill="${color}"/><text x="${i*bw+bw/2}" y="${h+15}" font-size="10" fill="#6B7A70" text-anchor="middle" font-family="Inter">${labels[i]}</text>${v>=.5?`<text x="${i*bw+bw/2}" y="${h-bh-4}" font-size="9.5" fill="#2F5BB0" text-anchor="middle" font-family="JetBrains Mono">${v>=10?Math.round(v):v.toFixed(1)}</text>`:''}`}).join('')}</svg>`}
+function svgLines(a,b,labels,h=150){const W=560,n=a.length,mn=Math.min(...b)-2,mx=Math.max(...a)+2,X=i=>i*(W-20)/(n-1)+10,Y=v=>h-(v-mn)/(mx-mn)*(h-20)-6;
+  const path=v=>v.map((y,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(y).toFixed(1)).join(' ');
+  return `<svg viewBox="0 0 ${W} ${h+22}" role="img"><path d="${path(a)}" fill="none" stroke="#E07A2F" stroke-width="2.5"/><path d="${path(b)}" fill="none" stroke="#2F80ED" stroke-width="2.5"/>${a.map((v,i)=>`<circle cx="${X(i)}" cy="${Y(v)}" r="3" fill="#E07A2F"/><text x="${X(i)}" y="${Y(v)-7}" font-size="9.5" text-anchor="middle" fill="#B5561C" font-family="JetBrains Mono">${Math.round(v)}°</text><circle cx="${X(i)}" cy="${Y(b[i])}" r="3" fill="#2F80ED"/><text x="${X(i)}" y="${h+15}" font-size="10" fill="#6B7A70" text-anchor="middle" font-family="Inter">${labels[i]}</text>`).join('')}</svg>`}
+function renderWeather(){
+  const c=WX.current,d=WX.daily,h=WX.hourly,[ic,txt]=wmo(c.weather_code);
+  const hourKey=c.time.slice(0,13)+':00',hi=Math.max(0,h.time.indexOf(hourKey));
+  const lbl=d.time.map(t=>new Date(t+'T12:00').toLocaleDateString('en-GB',{day:'numeric'}));
+  const rain14=d.precipitation_sum.reduce((s,v)=>s+(v||0),0),et14=d.et0_fao_evapotranspiration.reduce((s,v)=>s+(v||0),0),rain7=d.precipitation_sum.slice(0,7).reduce((s,v)=>s+(v||0),0),et7=d.et0_fao_evapotranspiration.slice(0,7).reduce((s,v)=>s+(v||0),0);
+  // spraying windows next 48h
+  const win=[];for(let k=hi;k<Math.min(hi+48,h.time.length);k++){const ok=h.wind_speed_10m[k]>=3&&h.wind_speed_10m[k]<=12&&(h.wind_gusts_10m[k]??0)<=20&&(h.precipitation_probability[k]??0)<30&&h.temperature_2m[k]<=30;if(ok)win.push(k)}
+  const groups=[];win.forEach(k=>{const g=groups[groups.length-1];if(g&&g[1]===k-1)g[1]=k;else groups.push([k,k])});
+  const fmtH=k=>new Date(h.time[k]).toLocaleString('en-GB',{weekday:'short',hour:'2-digit',minute:'2-digit'});
+  const sm=h.soil_moisture_0_to_1cm?.[hi],sm2=h.soil_moisture_3_to_9cm?.[hi],st=h.soil_temperature_0cm?.[hi];
+  const smTxt=v=>v==null?'—':v<.12?'Dry':v<.25?'Moderate':v<.38?'Moist':'Wet';
+  $('#wBody').innerHTML=`<div class="wgrid">
+   <div class="card wc now"><h4>Now · ${esc(LOC.name)}</h4><div style="display:flex;align-items:center;gap:14px"><span class="ic">${ic}</span><span class="t">${Math.round(c.temperature_2m)}°</span></div><div style="margin-top:6px">${txt} · feels like ${Math.round(c.apparent_temperature)}°C</div>
+     <div class="kv"><div>Humidity<b>${c.relative_humidity_2m}%</b></div><div>Rain now<b>${c.precipitation} mm</b></div><div>Wind<b>${Math.round(c.wind_speed_10m)} km/h ${dirTxt(c.wind_direction_10m)}</b></div><div>Gusts<b>${Math.round(c.wind_gusts_10m)} km/h</b></div><div>UV today<b>${d.uv_index_max[0]??'—'}</b></div><div>Sunshine<b>${d.sunshine_duration?.[0]!=null?(d.sunshine_duration[0]/3600).toFixed(1)+' h':'—'}</b></div></div></div>
+   <div class="card wc fc"><h4>14-day forecast</h4><div class="days">${d.time.map((t,i)=>{const [e]=wmo(d.weather_code[i]);return `<div class="day"><b>${i?dayName(t):'Today'}</b><div class="e">${e}</div><div class="hi">${Math.round(d.temperature_2m_max[i])}° <span class="muted">${Math.round(d.temperature_2m_min[i])}°</span></div><div class="rn">${(d.precipitation_sum[i]||0).toFixed(1)} mm</div><div class="rn">${d.precipitation_probability_max[i]??0}%</div><div class="muted" style="font-size:11px">💨 ${Math.round(d.wind_speed_10m_max[i])}</div></div>`}).join('')}</div><h4 style="margin-top:18px">Next 24 hours</h4><div class="days">${Array.from({length:8},(_,q)=>hi+q*3).filter(k=>k<h.time.length).map(k=>`<div class="day"><b>${new Date(h.time[k]).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}</b><div class="hi" style="margin:6px 0">${Math.round(h.temperature_2m[k])}°C</div><div class="rn">☔ ${h.precipitation_probability[k]??0}%</div><div class="muted" style="font-size:11px">💨 ${Math.round(h.wind_speed_10m[k])} km/h</div><div class="muted" style="font-size:11px">💧 ${Math.round(h.relative_humidity_2m[k])}%</div></div>`).join('')}</div></div>
+   <div class="card wc w6 chart"><h4>Rainfall, next 14 days · ${rain14.toFixed(0)} mm total</h4>${svgBars(d.precipitation_sum.map(v=>v||0),Math.max(...d.precipitation_sum.map(v=>v||0),5),'#3A86FF',lbl)}</div>
+   <div class="card wc w6 chart"><h4>Temperature · <span style="color:#E07A2F">max</span> / <span style="color:#2F80ED">min</span> °C</h4>${svgLines(d.temperature_2m_max,d.temperature_2m_min,lbl)}</div>
+   <div class="card wc w4"><h4>Wind &amp; spraying</h4><div class="big">${Math.round(d.wind_speed_10m_max[0])} <span style="font-size:16px">km/h</span></div><p class="muted">Max today · gusts to ${Math.round(d.wind_gusts_10m_max[0])} km/h from ${dirTxt(d.wind_direction_10m_dominant[0]??0)}</p>
+     <p style="margin-top:12px;font-size:14px"><b style="color:var(--ink)">Spray windows in the next 48 h</b> (wind 3–12 km/h, gusts ≤20, rain chance &lt;30%, ≤30°C):</p>
+     <div style="font-size:13.5px;margin-top:6px">${groups.length?groups.slice(0,5).map(g=>`✅ ${fmtH(g[0])} → ${new Date(new Date(h.time[g[1]]).getTime()+36e5).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}`).join('<br>'):'⚠️ No suitable windows found. Wind, rain or heat are outside safe limits.'}</div><p class="note" style="margin-top:8px">Always follow the product label and local rules.</p></div>
+   <div class="card wc w4" id="droughtCard"></div>
+   <div class="card wc w4"><h4>Soil (model estimate)</h4><div class="big">${smTxt(sm)}</div><p class="muted">Top 1 cm: ${sm!=null?(sm*100).toFixed(0)+'% water by volume':'—'}<br>3–9 cm: ${sm2!=null?(sm2*100).toFixed(0)+'% (' + smTxt(sm2).toLowerCase() + ')':'—'}<br>Surface temperature: ${st!=null?Math.round(st)+'°C':'—'}</p>
+     <p style="margin-top:12px;font-size:14px"><b style="color:var(--ink)">Irrigation estimate, next 7 days</b><br>Crop water demand (ET₀) ${et7.toFixed(0)} mm − rain ${rain7.toFixed(0)} mm = <b style="color:${et7-rain7>0?'#B5561C':'#2F9E55'}">${et7-rain7>0?(et7-rain7).toFixed(0)+' mm to irrigate':'no irrigation needed'}</b></p><p class="note">1 mm = 1 litre per m² for a full-cover crop.</p></div>
+   <div class="card wc w12"><h4>Farm advisories</h4><div class="adv" id="advList"></div></div>
+  </div><p class="attr">Weather data by Open-Meteo.com. Soil values are model estimates, not measurements: use on-farm sensors for precise decisions.</p>`;
+  renderDrought();renderAdvice();
+}
+function renderDrought(){
+  const el=$('#droughtCard');if(!el||!WX)return;const d=WX.daily;
+  const fr=d.precipitation_sum.reduce((s,v)=>s+(v||0),0),fe=d.et0_fao_evapotranspiration.reduce((s,v)=>s+(v||0),0);
+  let past='';let idx=null;
+  if(ARCH&&ARCH.daily){const n=ARCH.daily.time.length,p30=ARCH.daily.precipitation_sum.slice(n-30).reduce((s,v)=>s+(v||0),0),e30=ARCH.daily.et0_fao_evapotranspiration.slice(n-30).reduce((s,v)=>s+(v||0),0),p90=ARCH.daily.precipitation_sum.slice(n-90).reduce((s,v)=>s+(v||0),0),e90=ARCH.daily.et0_fao_evapotranspiration.slice(n-90).reduce((s,v)=>s+(v||0),0);
+    idx=(p90+fr)/Math.max(1,(e90+fe));past=`<p class="muted" style="font-size:13.5px">Last 30 days: rain ${p30.toFixed(0)} mm vs demand ${e30.toFixed(0)} mm<br>Last 90 days: rain ${p90.toFixed(0)} mm vs demand ${e90.toFixed(0)} mm</p>`}
+  else idx=fr/Math.max(1,fe);
+  const lvl=idx<.3?['Severe dryness','#D64545',92]:idx<.6?['High drought risk','#E07A2F',70]:idx<.9?['Moderate risk','#E0A526',45]:idx<1.5?['Low risk','#2F9E55',22]:['Wet conditions','#2F80ED',8];
+  el.innerHTML=`<h4>Drought &amp; water balance</h4><div class="big" style="color:${lvl[1]}">${lvl[0]}</div><div class="meter"><i style="width:${lvl[2]}%;background:${lvl[1]}"></i></div><p class="muted" style="font-size:13.5px">Rain ÷ crop water demand ratio: <b style="color:var(--ink)">${idx.toFixed(2)}</b> (1.0 = balanced)<br>Next 14 days: rain ${fr.toFixed(0)} mm vs demand ${fe.toFixed(0)} mm</p>${past}${ARCH?'':'<p class="note">Loading the last 90 days…</p>'}`;
+}
+function renderAdvice(){
+  const d=WX.daily,A=[];const max=Math.max(...d.precipitation_sum.map(v=>v||0)),mi=d.precipitation_sum.findIndex(v=>v===max);
+  if(max>=50)A.push(['d','🌊',`<b>Very heavy rain expected (${max.toFixed(0)} mm on ${dayName(d.time[mi])}).</b> Clear drains, protect nurseries and avoid applying fertiliser or sprays before it.`]);
+  else if(max>=25)A.push(['w','🌧️',`<b>Heavy rain likely on ${dayName(d.time[mi])} (${max.toFixed(0)} mm).</b> Check drainage and delay fertiliser so it is not washed away.`]);
+  let run=0,best=0;d.precipitation_sum.forEach(v=>{if((v||0)<1){run++;best=Math.max(best,run)}else run=0});
+  if(best>=6)A.push(['w','☀️',`<b>Dry spell of ${best} days ahead.</b> Plan irrigation, mulch beds to hold moisture and water early in the morning.`]);
+  const hot=d.temperature_2m_max.filter(v=>v>=35).length;if(hot)A.push(['d','🔥',`<b>${hot} day${hot>1?'s':''} at 35°C or more.</b> Heat stress risk: shade nurseries, irrigate in the morning and avoid transplanting at midday.`]);
+  const cold=d.temperature_2m_min.filter(v=>v<=2).length;if(cold)A.push(['d','🥶',`<b>Frost risk on ${cold} night${cold>1?'s':''}.</b> Cover tender plants and avoid irrigating late in the evening.`]);
+  const gust=Math.max(...d.wind_gusts_10m_max);if(gust>=50)A.push(['d','💨',`<b>Strong gusts up to ${Math.round(gust)} km/h.</b> Stake tall crops, secure greenhouse covers and do not spray or fly drones.`]);
+  const h=WX.hourly;let wet=0;for(let k=0;k<Math.min(72,h.time.length);k++)if(h.relative_humidity_2m[k]>=88&&h.temperature_2m[k]>=18&&h.temperature_2m[k]<=30)wet++;
+  if(wet>=24)A.push(['w','🍄',`<b>High fungal disease risk.</b> About ${wet} warm, humid hours in the next 3 days. Improve airflow, scout for leaf spots and blights.`]);
+  const uv=Math.max(...d.uv_index_max.filter(v=>v!=null));if(uv>=8)A.push(['w','🧢',`<b>Very high UV (index ${Math.round(uv)}).</b> Protect field workers: hats, shade breaks and water.`]);
+  if(!A.length)A.push(['','✅','<b>Good growing conditions.</b> No significant weather risks in the next 14 days.']);
+  $('#advList').innerHTML=A.map(a=>`<div class="${a[0]}"><span>${a[1]}</span><span>${a[2]}</span></div>`).join('');
+}
+
+/* ================= CROP ADVISOR ================= */
+let CLIM=null,aCat='all';
+async function loadAdvisor(){
+  $('#aBody').innerHTML='<div class="card wempty"><span class="spin"></span> Reading 12 months of climate data for your location…</div>';
+  const end=new Date(Date.now()-7*864e5),start=new Date(end.getTime()-364*864e5),f=d=>d.toISOString().slice(0,10);
+  try{ARCH=await getJSON(`https://archive-api.open-meteo.com/v1/archive?latitude=${LOC.lat}&longitude=${LOC.lon}&start_date=${f(start)}&end_date=${f(end)}&daily=temperature_2m_mean,temperature_2m_max,temperature_2m_min,precipitation_sum,et0_fao_evapotranspiration&timezone=auto`,25000)}
+  catch(e){$('#aBody').innerHTML=`<div class="card wempty"><b style="color:var(--ink)">Climate data could not be loaded.</b>${NETHELP}<button class="btn o sm" style="margin-top:10px" onclick="loadAdvisor()">Retry</button></div>`;return}
+  const D=ARCH.daily,mT=Array(12).fill(0),mN=Array(12).fill(0),mP=Array(12).fill(0);
+  D.time.forEach((t,i)=>{const m=+t.slice(5,7)-1;if(D.temperature_2m_mean[i]!=null){mT[m]+=D.temperature_2m_mean[i];mN[m]++}mP[m]+=D.precipitation_sum[i]||0});
+  const months=mT.map((s,i)=>mN[i]?s/mN[i]:null).filter(v=>v!=null);
+  const T=months.reduce((a,b)=>a+b,0)/months.length,warm=Math.max(...months),cold=Math.min(...months),P=mP.reduce((a,b)=>a+b,0),elev=ARCH.elevation??0,minT=Math.min(...D.temperature_2m_min.filter(v=>v!=null));
+  const Z=new Set();const arid=P<20*T+140;
+  if(arid)Z.add('A');
+  if(elev>=1200||(Math.abs(LOC.lat)<30&&T<18&&cold>=0))Z.add('H');
+  if(cold>=18)Z.add('T');else if(cold>=6)Z.add('S');else Z.add('C');
+  if(Z.has('H')&&cold<18&&cold>=6)Z.add('C');
+  CLIM={T,warm,cold,P,elev,minT,Z,months:mT.map((s,i)=>mN[i]?s/mN[i]:null),mP};
+  renderAdvisor();renderDrought();if($('#nRes .garden'))calcNutrition();
+}
+function fit(c){
+  if(!CLIM)return null;const ms=CLIM.months.filter(v=>v!=null);
+  const sc=m=>m>=c.tmin&&m<=c.tmax?1:Math.max(0,1-(m<c.tmin?c.tmin-m:m-c.tmax)/4);
+  const s=ms.map(sc);let t;
+  if(perennial(c))t=s.reduce((a,b)=>a+b,0)/s.length;
+  else{t=0;for(let k=0;k<s.length;k++){let w=0;for(let q=0;q<4;q++)w+=s[(k+q)%s.length];t=Math.max(t,w/4)}}
+  const frost=CLIM.minT<0&&'TF'.includes(c.home)&&c.zones.indexOf('C')<0&&c.zones.indexOf('H')<0;if(frost)t*=.3;
+  const zone=[...CLIM.Z].some(z=>c.zones.includes(z))?1:0;
+  const need=c.water==='H'?1200:c.water==='M'?600:250,irr=CLIM.P<need,water=irr?.55:1;
+  return{score:clamp((.6*t+.25*zone+.15*water)*(zone?1:.75),0,1),irr};
+}
+function renderAdvisor(){
+  const cl=CLIM,zones=[...cl.Z].map(z=>ZONE[z]).join(' · ');
+  const nowT=WX?(WX.daily.temperature_2m_max.slice(0,14).reduce((a,b)=>a+b,0)+WX.daily.temperature_2m_min.slice(0,14).reduce((a,b)=>a+b,0))/28:null;
+  const all=C.map(c=>({c,f:fit(c)})).filter(x=>x.f.score>=.6).sort((a,b)=>b.f.score-a.f.score);
+  const list=all.filter(x=>aCat==='all'||x.c.cat===aCat);
+  const now=nowT==null?[]:all.filter(x=>!perennial(x.c)&&nowT>=x.c.tmin-2&&nowT<=x.c.tmax+2&&x.f.score>=.7).slice(0,12);
+  const card=x=>`<button class="card ac" data-crop="${x.c.i}"><span class="mono" style="font-size:10.5px;color:${CAT[x.c.cat][1]}">${CAT[x.c.cat][0].toUpperCase()}</span><b>${esc(x.c.name)}</b><div class="s"><i style="width:${Math.round(x.f.score*100)}%"></i></div><small>${Math.round(x.f.score*100)}% match${x.f.irr?' · needs irrigation':''}${perennial(x.c)?' · perennial':''}</small></button>`;
+  $('#aBody').innerHTML=`<p style="margin-bottom:14px;font-size:14px">Climate profile for <b style="color:var(--ink)">${esc(LOC.name)}</b> · <span class="tag">${zones}</span></p>
+   <div class="climate"><div class="card"><b>${cl.T.toFixed(1)}°C</b><span>Mean annual temperature</span></div><div class="card"><b>${cl.warm.toFixed(1)}°C</b><span>Warmest month (mean)</span></div><div class="card"><b>${cl.cold.toFixed(1)}°C</b><span>Coolest month (mean)</span></div><div class="card"><b>${fmt(cl.P)} mm</b><span>Rainfall, last 12 months</span></div><div class="card"><b>${fmt(cl.elev)} m</b><span>Elevation</span></div></div>
+   ${now.length?`<div class="ahead"><h3>🌱 Good to sow in the next two weeks</h3><span class="muted" style="font-size:13px">Forecast average ${nowT.toFixed(1)}°C</span></div><div class="agrid">${now.map(card).join('')}</div>`:''}
+   <div class="ahead"><h3>Best crops for your climate (${all.length})</h3><div class="chips" id="aCats"><button class="chip" data-ac="all" aria-pressed="${aCat==='all'}">All</button>${Object.entries(CAT).map(([k,v])=>`<button class="chip" data-ac="${k}" aria-pressed="${aCat===k}">${v[0]}</button>`).join('')}</div></div>
+   <div class="agrid">${list.slice(0,40).map(card).join('')||'<p class="muted">No strong matches in this category.</p>'}</div>
+   <p class="attr">Matches compare each crop\'s preferred temperature range and water needs with your location\'s last 12 months of climate (Open-Meteo historical data). Soil, local varieties, pests and markets also matter: talk to us or your local agriculture office before investing.</p>`;
+  $('#aCats').onclick=e=>{const b=e.target.closest('[data-ac]');if(b){aCat=b.dataset.ac;renderAdvisor()}};
+}
+
+/* ================= ENCYCLOPEDIA ================= */
+let cCat='all',cZone='all',cHome='all',cq='',cShown=40;
+$('#cIntro').textContent=`${C.length} crops with nutrition, growing needs, fun facts and real photos. Filter by type, climate zone or where you can grow them.`;
+$('#cCats').innerHTML=`<button class="chip" data-v="all" aria-pressed="true">All</button>`+Object.entries(CAT).map(([k,v])=>`<button class="chip" data-v="${k}" aria-pressed="false"><i style="width:8px;height:8px;border-radius:50%;background:${v[1]}"></i>${v[0]} (${C.filter(c=>c.cat===k).length})</button>`).join('');
+$('#cZones').innerHTML=`<button class="chip" data-v="all" aria-pressed="true">All climates</button>`+Object.entries(ZONE).map(([k,v])=>`<button class="chip" data-v="${k}" aria-pressed="false">${v}</button>`).join('');
+$('#cHome').innerHTML=`<button class="chip" data-v="all" aria-pressed="true">Anywhere</button>`+Object.entries(HOME).map(([k,v])=>`<button class="chip" data-v="${k}" aria-pressed="false">${v}</button>`).join('');
+function cropList(){const q=cq.toLowerCase();return C.filter(c=>(cCat==='all'||c.cat===cCat)&&(cZone==='all'||c.zones.includes(cZone))&&(cHome==='all'||c.home===cHome)&&(!q||(c.name+' '+c.sci+' '+c.origin+' '+c.key).toLowerCase().includes(q))).sort((a,b)=>a.name.localeCompare(b.name))}
+function renderCrops(){const L=cropList();$('#cCount').textContent=`${L.length} crop${L.length===1?'':'s'}`;
+  $('#cGrid').innerHTML=L.slice(0,cShown).map(c=>`<button class="card crop" data-crop="${c.i}"><span class="dot" style="background:${CAT[c.cat][1]}"></span><span class="cat" style="color:${CAT[c.cat][1]}">${CAT[c.cat][0]}</span><b>${esc(c.name)}</b><i>${esc(c.sci)}</i><span class="z">${[...c.zones].map(z=>`<span>${ZONE[z].split(' ')[0]}</span>`).join('')}</span></button>`).join('')||'<p class="muted">No crops match. Try clearing a filter.</p>';
+  $('#cMore').hidden=L.length<=cShown}
+[['#cCats',v=>cCat=v],['#cZones',v=>cZone=v],['#cHome',v=>cHome=v]].forEach(([id,set])=>$(id).onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;set(b.dataset.v);$$(id+' .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));cShown=40;renderCrops()});
+$('#cq').oninput=e=>{cq=e.target.value.trim();cShown=40;renderCrops()};
+$('#cMore').onclick=()=>{cShown+=40;renderCrops()};
+renderCrops();
+
+const WIKI={};
+async function wikiFor(c){if(WIKI[c.wiki]!==undefined)return WIKI[c.wiki];try{const r=await getJSON('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(c.wiki.replace(/ /g,'_')),10000);WIKI[c.wiki]=r}catch(e){WIKI[c.wiki]=null}return WIKI[c.wiki]}
+function openCrop(i){
+  const c=C[i],n=c.nut,f=fit(c);
+  const rows=n?[['Energy',n[0],'kcal',900,'#E0A526'],['Protein',n[1],'g',40,'#7A5BB5'],['Carbohydrate',n[2],'g',90,'#E07A2F'],['Fat',n[3],'g',80,'#8B5E34'],['Fibre',n[4],'g',40,'#2F9E55']]:[];
+  modal(`<div class="cm"><div class="photo" id="cPhoto"><span class="spin"></span></div><div class="cinfo">
+   <span class="mono" style="font-size:11px;color:${CAT[c.cat][1]}">${CAT[c.cat][0].toUpperCase()}</span><h3>${esc(c.name)}</h3><div class="sci">${esc(c.sci)}</div>
+   <div class="facts"><div><b>${esc(c.origin)}</b>Origin</div><div><b>${[...c.zones].map(z=>ZONE[z]).join(', ')}</b>Climate zones</div><div><b>${c.tmin}–${c.tmax}°C</b>Ideal growing temperature</div><div><b>${WATER[c.water]}</b>Water need</div><div><b>${esc(c.days)}</b>Time to harvest</div><div><b>${HOME[c.home]}</b>Where it grows</div></div>
+   ${f?`<div class="fun" style="border-color:${f.score>=.7?'#2F9E55':f.score>=.5?'#E0A526':'#D64545'};background:#F4F8F2">📍 <b>${Math.round(f.score*100)}% climate match</b> for ${esc(LOC.name)}${f.irr?' · needs irrigation':''}</div>`:''}
+   <h4 style="font-size:14px;margin-top:16px">Nutrition per 100 g ${c.cat==='G'||c.cat==='P'||c.cat==='H'&&n&&n[0]>200||c.cat==='N'?'(dry / raw)':'(raw)'}</h4>
+   ${n?`<table class="nut">${rows.map(r=>r[1]==null?'':`<tr><td>${r[0]}<div class="bar"><i style="width:${Math.min(100,r[1]/r[3]*100)}%;background:${r[4]}"></i></div></td><td>${r[1]} ${r[2]}</td></tr>`).join('')}</table>`:'<p class="muted" style="font-size:13.5px">Detailed nutrition data not listed for this crop.</p>'}
+   <p style="font-size:14px;margin-top:10px"><b style="color:var(--ink)">Known for:</b> ${esc(c.key)}</p>
+   <div class="fun">💡 ${esc(c.fact)}</div><div class="wiki" id="cWiki"></div>
+   <p class="note" style="margin-top:12px">Nutrition values are approximate (USDA FoodData Central and national food tables) and vary by variety and preparation.</p></div></div>`);
+  wikiFor(c).then(w=>{const ph=$('#cPhoto');if(!ph||$('#dBody h3')?.textContent!==c.name)return;
+    if(w&&(w.thumbnail||w.originalimage)){let src=w.originalimage&&w.originalimage.width<=900?w.originalimage.source:w.thumbnail.source;if(w.thumbnail&&w.originalimage&&w.originalimage.width>900)src=w.thumbnail.source.replace(/\/\d+px-/,'/800px-');
+      ph.innerHTML=`<img src="${esc(src)}" alt="${esc(c.name)}" onerror="this.parentNode.innerHTML='<div style=&quot;text-align:center;padding:30px&quot;><div style=&quot;font-size:64px&quot;>🌱</div><p class=&quot;muted&quot;>Photo unavailable</p></div>'"><div class="cap">Photo: Wikimedia Commons via <a href="${esc(w.content_urls?.desktop?.page||'#')}" target="_blank" rel="noopener">Wikipedia</a></div>`}
+    else ph.innerHTML=`<div style="text-align:center;padding:30px"><div style="font-size:64px">🌱</div><p class="muted" style="max-width:260px;margin:0 auto">Photo needs an internet connection. App previews block online images: open the page in a normal browser.</p></div>`;
+    if(w&&w.extract)$('#cWiki').innerHTML=`<b style="color:var(--ink)">From Wikipedia:</b> ${esc(w.extract.length>520?w.extract.slice(0,520).replace(/\s\S*$/,'')+'…':w.extract)} <a href="${esc(w.content_urls?.desktop?.page||'#')}" target="_blank" rel="noopener">Read more</a>`;
+  });
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-crop]');if(b){openCrop(+b.dataset.crop)}});
+
+/* ================= LEARN ================= */
+let lv='all';
+$('#lTabs').innerHTML=`<button class="chip" data-l="all" aria-pressed="true">All lessons (${LESSONS.length})</button>`+LEVELS.map((l,i)=>`<button class="chip" data-l="${i}" aria-pressed="false">${l}</button>`).join('');
+function renderLessons(){$('#lList').innerHTML=LESSONS.map((l,i)=>[l,i]).filter(([l])=>lv==='all'||l[0]==lv).map(([l,i])=>`<details class="lesson" id="les-${i}"><summary><span><span class="tag" style="margin-right:8px">${LEVELS[l[0]]}</span>${l[1]}</span></summary><div class="lb"><p>${l[2]}</p><ul>${l[3].map(p=>`<li>${p}</li>`).join('')}</ul></div></details>`).join('')}
+$('#lTabs').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;lv=b.dataset.l;$$('#lTabs .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));renderLessons()};
+renderLessons();
+function renderGloss(q=''){q=q.toLowerCase();$('#gList').innerHTML=GLOSSARY.filter(g=>!q||(g[0]+' '+g[1]).toLowerCase().includes(q)).map(g=>`<div><b>${g[0]}</b><br>${g[1]}</div>`).join('')||'<p class="muted">No terms found.</p>'}
+$('#gq').oninput=e=>renderGloss(e.target.value);renderGloss();
+
+/* ================= HOME FARMING ================= */
+$('#gGrid').innerHTML=GUIDES.map((g,i)=>`<button class="card guide" data-guide="${i}"><span class="diff" title="Difficulty">${'●'.repeat(g[1])}<span style="color:#DCE5DA">${'●'.repeat(3-g[1])}</span></span><h3>${g[0]}</h3><p style="font-size:14px">${g[5]}</p><div class="meta"><span class="tag">${g[2]}</span><span class="tag">⏱ ${g[3]}</span><span class="tag">Cost: ${g[4]}</span></div></button>`).join('');
+function openGuide(i){const g=GUIDES[i];modal(`<div class="gm"><span class="eyebrow">Home farming guide · ${['','Beginner','Intermediate','Advanced'][g[1]]}</span><h3 style="font-size:28px;margin:8px 0">${g[0]}</h3><p>${g[5]}</p><div class="chips" style="margin:14px 0"><span class="tag">Space: ${g[2]}</span><span class="tag">First harvest: ${g[3]}</span><span class="tag">Cost: ${g[4]}</span></div><h4 style="margin-top:18px">You will need</h4><ul>${g[6].map(m=>`<li>${m}</li>`).join('')}</ul><h4 style="margin-top:18px">Steps</h4><ol>${g[7].map(s=>`<li>${s}</li>`).join('')}</ol><p style="margin-top:20px"><a class="btn p sm" href="#contact" data-x>Need help setting this up? Ask us</a></p></div>`)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-guide]');if(b)openGuide(+b.dataset.guide)});
+
+/* ================= NUTRITION ================= */
+const segSet=(id,cb)=>$(id).onclick=e=>{const b=e.target.closest('[data-u]');if(!b)return;$$(id+' button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb&&cb(b.dataset.u)};
+let wUnit='kg',hUnit='cm';
+segSet('#wu',u=>wUnit=u);segSet('#hu',u=>{hUnit=u;$('#hcm').hidden=u!=='cm';$('#hft').hidden=u==='cm'});
+function gauge(b){const mn=15,mx=40,a=v=>Math.PI*(1-(clamp(v,mn,mx)-mn)/(mx-mn)),P=(v,r)=>[100+r*Math.cos(a(v)),100-r*Math.sin(a(v))];
+  const arc=(v1,v2,c)=>{const[x1,y1]=P(v1,80),[x2,y2]=P(v2,80);return `<path d="M${x1} ${y1} A80 80 0 0 1 ${x2} ${y2}" stroke="${c}" stroke-width="18" fill="none"/>`};
+  const[nx,ny]=P(b,62);return `<svg class="gauge" viewBox="0 0 200 120">${arc(15,18.5,'#2F80ED')}${arc(18.5,25,'#2F9E55')}${arc(25,30,'#E0A526')}${arc(30,40,'#D64545')}<line x1="100" y1="100" x2="${nx}" y2="${ny}" stroke="#0F1F17" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="100" r="7" fill="#0F1F17"/></svg>`}
+function calcNutrition(){
+  let kg=parseFloat($('#wt').value);if(wUnit==='lb')kg*=0.453592;
+  let cm=hUnit==='cm'?parseFloat($('#hc').value):(parseFloat($('#hf').value)||0)*30.48+(parseFloat($('#hi').value)||0)*2.54;
+  if(!(kg>20&&kg<400)||!(cm>90&&cm<250)){toast('Please enter a valid weight and height');return}
+  const age=clamp(parseInt($('#age').value)||30,18,100),sex=$('#sex').value,act=+$('#act').value,goal=+$('#goal').value,n=clamp(parseInt($('#hh').value)||1,1,20),m=cm/100,bmi=kg/(m*m);
+  const cat=bmi<18.5?['Underweight','#2F80ED']:bmi<25?['Healthy weight','#2F9E55']:bmi<30?['Overweight','#E0A526']:['Obesity','#D64545'];
+  const bmr=10*kg+6.25*cm-5*age+(sex==='m'?5:-161),tdee=bmr*act;
+  let target=tdee,note='';const floor=Math.max(bmr,sex==='m'?1500:1200);
+  if(goal<0){if(bmi<18.5){note='Your BMI is already below the healthy range, so we have kept your plan at maintenance. Please talk to a doctor before trying to lose weight.'}else{target=Math.max(tdee-400,floor);note='A gentle deficit of about 400 kcal a day supports gradual, sustainable weight loss (about 0.25–0.5 kg a week).'}}
+  else if(goal>0){target=tdee+300;note='A modest surplus of about 300 kcal a day supports gradual, healthy weight gain.'}
+  target=Math.round(target/10)*10;
+  const lo=18.5*m*m,hi=24.9*m*m,u=wUnit==='lb'?[lo/0.453592,hi/0.453592,'lb']:[lo,hi,'kg'];
+  const style=$('#style').value,base=MEALS[style].reduce((s,[,its])=>s+its.reduce((q,i)=>q+i[1]*i[2]/100,0),0),sc=target/base;
+  const meals=MEALS[style].map(([name,items])=>{const its=items.map(([t,g,k,crop])=>{const gr=Math.max(5,Math.round(g*sc/5)*5);return{t,gr,kc:Math.round(gr*k/100),crop}});return{name,its,kc:its.reduce((s,x)=>s+x.kc,0)}});
+  const tot=meals.reduce((s,x)=>s+x.kc,0),zoneOK=c=>!CLIM||[...CLIM.Z].some(z=>c.zones.includes(z));
+  const vegKg=0.5*365*n,cycles=CLIM&&CLIM.Z.has('T')?3:2,area=vegKg/(3*cycles),stapleArea=target*n*365*.25/3400;
+  $('#nRes').innerHTML=`<div class="card bmi">${gauge(bmi)}<div><span class="eyebrow">Your BMI</span><div style="font:800 46px/1 var(--h);color:${cat[1]};margin:6px 0">${bmi.toFixed(1)}</div><b style="color:var(--ink);font-size:17px">${cat[0]}</b><p class="muted" style="margin-top:6px">Healthy weight range for your height: <b style="color:var(--ink)">${u[0].toFixed(0)}–${u[1].toFixed(0)} ${u[2]}</b> (BMI 18.5–24.9). BMI is a screening tool and does not measure body fat or health directly.</p></div></div>
+   <div class="mrow"><div class="card"><b>${fmt(bmr)}</b><span>kcal at rest (BMR)</span></div><div class="card"><b>${fmt(tdee)}</b><span>kcal to maintain</span></div><div class="card" style="border-color:var(--leaf)"><b style="color:var(--leaf)">${fmt(target)}</b><span>kcal daily target</span></div><div class="card"><b>${Math.round(target*.2/4)} g</b><span>protein / day</span></div></div>
+   ${note?`<p class="note" style="font-size:13.5px">${note}</p>`:''}
+   <div class="card meal" style="padding:20px"><h4 style="font-size:17px;margin-bottom:4px">A balanced day of meals <span class="muted" style="font-weight:500;font-size:13.5px">≈ ${fmt(tot)} kcal</span></h4><p class="note">About 50% carbohydrate, 20% protein and 30% fat, with at least 400 g of fruit and vegetables, as the WHO recommends. Click any food to see the crop.</p>
+    <div class="mealgrid" style="margin-top:12px">${meals.map(ml=>`<div class="card meal"><h4>${ml.name}<span class="muted">${ml.kc} kcal</span></h4><ul style="padding:0">${ml.its.map(x=>{const c=cropByName(x.crop);return `<li>${c?`<button data-crop="${c.i}">${x.t}</button>`:x.t}<span class="muted mono" style="white-space:nowrap">${x.gr} g · ${x.kc}</span></li>`}).join('')}</ul></div>`).join('')}</div>
+    <p class="note" style="margin-top:10px">Portions are scaled to your target. Swap animal proteins for soya, chickpeas, lentils or beans for a fully plant-based day. Drink water regularly.</p></div>
+   <div class="card meal garden" style="padding:20px"><h4 style="font-size:17px;margin-bottom:4px">Grow your own: garden plan for ${n} ${n>1?'people':'person'}</h4>
+    <p style="font-size:14px">To grow about <b>500 g of vegetables and fruit a day</b> for ${n>1?'your household':'yourself'}, you need roughly <b style="color:var(--leaf)">${fmt(Math.ceil(area))} m²</b> (${(area/25.29).toFixed(1)} perches) of well-managed garden, with ${cycles} growing cycles a year. To also grow about a quarter of your calories as sweet potato or potato, add about <b style="color:var(--leaf)">${fmt(Math.ceil(stapleArea))} m²</b>.</p>
+    <table class="ptable" style="margin-top:12px"><thead><tr><th>Crop</th><th>Plants</th><th>Notes</th><th>${CLIM?'Your climate':''}</th></tr></thead><tbody>${PER_PERSON.map(([nm,p,nt])=>{const c=cropByName(nm);return `<tr><td>${c?`<button data-crop="${c.i}">${nm}</button>`:nm}</td><td class="mono">${Math.ceil(p*n)}</td><td class="muted">${nt}</td><td>${CLIM&&c?(zoneOK(c)?'✅ Suits':'⚠️ Less suited'):''}</td></tr>`}).join('')}</tbody></table>
+    <p class="note" style="margin-top:10px">Rough estimates for planning: real yields depend on soil, care, climate and variety. ${CLIM?'':'Set your location in the weather section to check which crops suit your climate.'}</p></div>`;
+  store.set('hl-body',{w:$('#wt').value,wUnit,hUnit,hc:$('#hc').value,hf:$('#hf').value,hi:$('#hi').value,age:$('#age').value,sex,act:$('#act').value,goal:$('#goal').value,style,hh:n});
+}
+$('#calc').onclick=calcNutrition;
+(()=>{const b=store.get('hl-body',null);if(!b)return;$('#wt').value=b.w;$('#hc').value=b.hc;$('#hf').value=b.hf;$('#hi').value=b.hi;$('#age').value=b.age;$('#sex').value=b.sex;$('#act').value=b.act;$('#goal').value=b.goal;$('#style').value=b.style;$('#hh').value=b.hh;
+  if(b.wUnit==='lb')$('#wu [data-u="lb"]').click();if(b.hUnit==='ft')$('#hu [data-u="ft"]').click()})();
+
+/* ================= TOOLS ================= */
+const UNITS={'m²':1,'Perch':25.2929,'Rood':1011.71,'Acre':4046.86,'Hectare':10000,'Square foot':0.092903,'Square yard':0.836127,'Square km':1e6};
+const TOOLS=[
+ ['Land area converter','Convert between perches, acres, hectares and more.',`<div class="two"><input class="input" id="t1v" type="number" value="1" min="0"><select class="input" id="t1u">${Object.keys(UNITS).map(u=>`<option ${u==='Acre'?'selected':''}>${u}</option>`).join('')}</select></div><div class="out" id="t1o"></div>`,()=>{const m2=(+$('#t1v').value||0)*UNITS[$('#t1u').value];$('#t1o').innerHTML=Object.entries(UNITS).filter(([u])=>u!==$('#t1u').value).map(([u,f])=>`${u}: <b style="font-size:15px">${fmt(m2/f,m2/f<10?3:1)}</b>`).join('<br>')}],
+ ['Plant & seed calculator','How many plants and seeds for your area and spacing?',`<label class="f">Area (m²)<input class="input" id="t2a" type="number" value="100"></label><div class="two"><label class="f">Row spacing (cm)<input class="input" id="t2r" type="number" value="60"></label><label class="f">Plant spacing (cm)<input class="input" id="t2p" type="number" value="45"></label></div><div class="two"><label class="f">Seeds per hole<input class="input" id="t2s" type="number" value="2"></label><label class="f">Germination %<input class="input" id="t2g" type="number" value="85"></label></div><div class="out" id="t2o"></div>`,()=>{const a=+$('#t2a').value||0,r=(+$('#t2r').value||1)/100,p=(+$('#t2p').value||1)/100,pl=Math.floor(a/(r*p)),sd=Math.ceil(pl*(+$('#t2s').value||1)/((+$('#t2g').value||100)/100));$('#t2o').innerHTML=`Plants: <b>${fmt(pl)}</b><br>Seeds to buy: <b style="font-size:17px">${fmt(sd)}</b> (includes germination losses)`}],
+ ['Irrigation water need','Daily water for a crop, from evapotranspiration.',`<label class="f">Area (m²)<input class="input" id="t3a" type="number" value="100"></label><div class="two"><label class="f">ET₀ (mm/day)<input class="input" id="t3e" type="number" step="0.1" value="4.5"></label><label class="f">Crop stage (Kc)<select class="input" id="t3k"><option value="0.4">Young / establishing (0.4)</option><option value="0.8">Developing (0.8)</option><option value="1.05" selected>Full canopy (1.05)</option><option value="0.7">Maturing (0.7)</option></select></label></div><label class="f">Irrigation method<select class="input" id="t3m"><option value="0.9">Drip (90%)</option><option value="0.75">Sprinkler (75%)</option><option value="0.5">Flood / furrow (50%)</option></select></label><div class="out" id="t3o"></div><p class="note" id="t3n">Tip: load your location above to fill in your live ET₀.</p>`,()=>{const a=+$('#t3a').value||0,e=+$('#t3e').value||0,k=+$('#t3k').value,m=+$('#t3m').value,l=a*e*k/m;$('#t3o').innerHTML=`Water to apply: <b>${fmt(l)} L/day</b><br>≈ ${fmt(l*7)} litres a week`}],
+ ['Rainwater harvesting','How much rain your roof can collect.',`<label class="f">Roof area (m²)<input class="input" id="t4a" type="number" value="100"></label><div class="two"><label class="f">Annual rainfall (mm)<input class="input" id="t4r" type="number" value="1800"></label><label class="f">Roof type<select class="input" id="t4c"><option value="0.9">Metal sheet (0.9)</option><option value="0.8">Clay tile (0.8)</option><option value="0.75">Concrete (0.75)</option></select></label></div><div class="out" id="t4o"></div>`,()=>{const l=(+$('#t4a').value||0)*(+$('#t4r').value||0)*(+$('#t4c').value);$('#t4o').innerHTML=`Collectable: <b>${fmt(l)} L/year</b><br>≈ ${fmt(l/12)} L a month on average, ${fmt(l/1000,1)} m³`}],
+ ['Crop profit estimator','Revenue, costs, profit and break-even price.',`<div class="two"><label class="f">Area (acres)<input class="input" id="t5a" type="number" value="1"></label><label class="f">Yield (kg/acre)<input class="input" id="t5y" type="number" value="8000"></label></div><div class="two"><label class="f">Price per kg<input class="input" id="t5p" type="number" value="120"></label><label class="f">Cost per acre<input class="input" id="t5c" type="number" value="450000"></label></div><label class="f">Currency<input class="input" id="t5u" value="LKR"></label><div class="out" id="t5o"></div>`,()=>{const a=+$('#t5a').value||0,y=+$('#t5y').value||0,p=+$('#t5p').value||0,c=+$('#t5c').value||0,u=$('#t5u').value,rev=a*y*p,cost=a*c,pr=rev-cost;$('#t5o').innerHTML=`Revenue: ${u} ${fmt(rev)}<br>Costs: ${u} ${fmt(cost)}<br>Profit: <b style="color:${pr>=0?'var(--forest)':'#D64545'}">${u} ${fmt(pr)}</b><br>Margin: ${rev?fmt(pr/rev*100,1):0}% · Break-even price: ${u} ${y?fmt(c/y,2):'—'}/kg`}],
+ ['Drone spray planner','Flights and time for a spraying job.',`<div class="two"><label class="f">Field area (ha)<input class="input" id="t6a" type="number" value="5"></label><label class="f">Spray rate (L/ha)<input class="input" id="t6r" type="number" value="15"></label></div><div class="two"><label class="f">Tank size (L)<input class="input" id="t6t" type="number" value="30"></label><label class="f">Swath width (m)<input class="input" id="t6w" type="number" value="7"></label></div><div class="two"><label class="f">Speed (m/s)<input class="input" id="t6s" type="number" value="5"></label><label class="f">Refill &amp; battery swap (min)<input class="input" id="t6f" type="number" value="4"></label></div><div class="out" id="t6o"></div>`,()=>{const a=+$('#t6a').value||0,r=+$('#t6r').value||0,t=+$('#t6t').value||1,w=+$('#t6w').value||1,s=+$('#t6s').value||1,f=+$('#t6f').value||0,liq=a*r,fl=Math.ceil(liq/t),fly=a*10000/(w*s)/60,tot=fly+fl*f;$('#t6o').innerHTML=`Spray liquid: <b>${fmt(liq)} L</b><br>Flights (tank loads): ${fl}<br>Spraying time: ${fmt(fly)} min · Total ≈ ${fmt(tot/60,1)} h<br>Coverage ≈ ${tot?fmt(a/(tot/60),1):0} ha/h`}]
+];
+$('#tGrid').innerHTML=TOOLS.map((t,i)=>`<div class="card tool" id="tool-${i}"><h3>${t[0]}</h3><p class="muted" style="font-size:14px;margin-top:-6px">${t[1]}</p>${t[2]}</div>`).join('');
+TOOLS.forEach((t,i)=>{$$(`#tool-${i} input,#tool-${i} select`).forEach(el=>el.addEventListener('input',t[3]));t[3]()});
+function toolsFromWeather(){if(WX){const e=WX.daily.et0_fao_evapotranspiration.slice(0,7),v=e.reduce((a,b)=>a+(b||0),0)/e.length;$('#t3e').value=v.toFixed(1);$('#t3n').textContent=`Using the 7-day average ET₀ for ${LOC.name}.`;TOOLS[2][3]()}if(CLIM){$('#t4r').value=Math.round(CLIM.P);TOOLS[3][3]()}}
+
+/* ================= CAREERS ================= */
+$('#rGrid').innerHTML=ROLE_LEVELS.map((lv,i)=>`<div class="rcol"><h3>${lv}</h3>${ROLES.filter(r=>r[1]===i).map(r=>`<div class="card role"><b>${r[0]}</b><p>${r[2]}</p><div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:8px">${r[3].map(s=>`<span class="tag">${s}</span>`).join('')}</div></div>`).join('')}</div>`).join('');
+
+/* ================= CONTACT ================= */
+$('#fSvc').innerHTML='<option value="">General enquiry</option>'+SVC_GROUPS.map(g=>`<optgroup label="${g[1]}">${SERVICES.filter(s=>s[0]===g[0]).map(s=>`<option>${s[1]}</option>`).join('')}</optgroup>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-req]');if(!b)return;$('#fSvc').value=SERVICES[+b.dataset.req][1];document.getElementById('contact').scrollIntoView();setTimeout(()=>$('#fName').focus(),500)});
+function contactMsg(){const v=id=>$('#'+id).value.trim();return `Hello ${SITE.brand}, I would like a consultation.\n\nName: ${v('fName')}${v('fOrg')?`\nOrganisation: ${v('fOrg')}`:''}${v('fLoc')?`\nLocation: ${v('fLoc')}`:''}\nService: ${v('fSvc')||'General enquiry'}${v('fSize')?`\nFarm size: ${v('fSize')}`:''}${v('fCrops')?`\nCrops: ${v('fCrops')}`:''}${v('fMsg')?`\n\n${v('fMsg')}`:''}`}
+$('#sendWa').onclick=()=>{if(!$('#fName').value.trim()){toast('Please add your name');$('#fName').focus();return}window.open(wa(contactMsg()),'_blank','noopener')};
+$('#sendMail').onclick=()=>{if(!$('#fName').value.trim()){toast('Please add your name');$('#fName').focus();return}location.href=`mailto:${SITE.email}?subject=${encodeURIComponent('Consultation request: '+($('#fSvc').value||'General'))}&body=${encodeURIComponent(contactMsg())}`};
+
+/* ================= GLOBAL SEARCH ================= */
+const IDX=[
+ ...C.map(c=>({t:c.name,s:c.sci+' '+c.key+' '+c.origin,k:'Crop',go:()=>openCrop(c.i)})),
+ ...SERVICES.map((s,i)=>({t:s[1],s:s[2]+' '+s[4].join(' '),k:'Service',go:()=>{sGroup='all';$$('#sTabs .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.g==='all'));renderServices();const el=document.getElementById('svc-'+i);el.scrollIntoView({block:'center'});el.style.borderColor='var(--leaf)';setTimeout(()=>el.style.borderColor='',2500)}})),
+ ...LESSONS.map((l,i)=>({t:l[1],s:l[2],k:'Lesson',go:()=>{lv='all';$$('#lTabs .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.l==='all'));renderLessons();const el=document.getElementById('les-'+i);el.open=true;el.scrollIntoView({block:'center'})}})),
+ ...GUIDES.map((g,i)=>({t:g[0],s:g[5],k:'Guide',go:()=>openGuide(i)})),
+ ...GLOSSARY.map(g=>({t:g[0],s:g[1],k:'Term',go:()=>{$('#gq').value=g[0];renderGloss(g[0]);document.getElementById('learn').scrollIntoView()}})),
+ ...TOOLS.map((t,i)=>({t:t[0],s:t[1],k:'Tool',go:()=>document.getElementById('tool-'+i).scrollIntoView({block:'center'})})),
+ ...ROLES.map(r=>({t:r[0],s:r[2]+' '+r[3].join(' '),k:'Career',go:()=>document.getElementById('careers').scrollIntoView()})),
+ {t:'Live weather forecast',s:'rain wind drought forecast temperature',k:'Feature',go:()=>document.getElementById('weather').scrollIntoView()},
+ {t:'Crop advisor for my location',s:'what to grow suitable crops climate',k:'Feature',go:()=>document.getElementById('advisor').scrollIntoView()},
+ {t:'BMI, meal plan and garden planner',s:'bmi calories diet nutrition meal plan',k:'Feature',go:()=>document.getElementById('nutrition').scrollIntoView()}
+];
+const pal=$('#pal');let pSel=0,pList=[];
+function pRender(){const q=$('#pq').value.trim().toLowerCase();
+  pList=q?IDX.map(x=>{const t=x.t.toLowerCase(),s=(x.s||'').toLowerCase();const sc=t===q?100:t.startsWith(q)?80:t.includes(q)?60:s.includes(q)?30:0;return{x,sc}}).filter(o=>o.sc).sort((a,b)=>b.sc-a.sc).slice(0,40).map(o=>o.x):IDX.filter(x=>x.k==='Feature').concat(IDX.filter(x=>x.k==='Crop').slice(0,6));
+  pSel=Math.min(pSel,pList.length-1);
+  $('#pRes').innerHTML=pList.map((x,i)=>`<button data-p="${i}" class="${i===pSel?'on':''}"><span>${esc(x.t)}</span><small>${x.k}</small></button>`).join('')||'<p class="muted" style="padding:14px">No results.</p>'}
+function pOpen(){$('#pq').value='';pSel=0;pRender();pal.showModal();$('#pq').focus()}
+$('#openPal').onclick=pOpen;
+$('#pq').oninput=()=>{pSel=0;pRender()};
+$('#pq').onkeydown=e=>{if(e.key==='ArrowDown'){pSel=Math.min(pSel+1,pList.length-1);pRender();e.preventDefault()}if(e.key==='ArrowUp'){pSel=Math.max(pSel-1,0);pRender();e.preventDefault()}if(e.key==='Enter'&&pList[pSel]){pal.close();pList[pSel].go()}};
+$('#pRes').onclick=e=>{const b=e.target.closest('[data-p]');if(b){pal.close();pList[+b.dataset.p].go()}};
+pal.addEventListener('click',e=>{if(e.target===pal)pal.close()});
+addEventListener('keydown',e=>{if((e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))||(e.key.toLowerCase()==='k'&&(e.ctrlKey||e.metaKey))){e.preventDefault();pOpen()}});
+
+/* ================= START ================= */
+const _lw=loadWeather;loadWeather=async function(){await _lw();toolsFromWeather();if(CLIM)renderAdvisor()};
+const _la=loadAdvisor;loadAdvisor=async function(){await _la();toolsFromWeather()};
+if(LOC){$('#placeName').textContent='📍 '+LOC.name;loadWeather();loadAdvisor()}
+
+</script>
+</body>
+</html>
